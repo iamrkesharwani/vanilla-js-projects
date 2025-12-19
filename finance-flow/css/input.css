@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .side-button {
+    @apply flex w-full items-center gap-3 rounded-md p-2 hover:bg-blue-400 hover:px-4 focus:bg-blue-600 focus:px-4;
+  }
+
+  .side-button-i {
+    @apply text-gray-500 group-hover:text-lg group-hover:text-white group-focus:text-lg group-focus:text-white;
+  }
+
+  .side-button-text {
+    @apply font-semibold text-gray-600 group-hover:text-lg group-hover:text-white group-focus:text-lg group-focus:text-white;
+  }
+}

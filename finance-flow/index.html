@@ -1,0 +1,2648 @@
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finance Flow</title>
+
+    <!-- Dependencies & Assets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      xintegrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      id="flatpickr-css"
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flatpickr/4.6.13/flatpickr.min.js"></script>
+    <link rel="stylesheet" href="css/custom.css" />
+    <link rel="stylesheet" href="css/output.css" />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+  </head>
+
+  <!-- Body: Root application container with base styling -->
+  <body
+    class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 transition-all duration-300 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900"
+  >
+    <!-- Component: Header / Navbar -->
+    <header
+      class="mx-5 mt-3 flex h-24 items-center justify-between rounded-2xl border border-white/20 bg-white/80 px-6 py-4 shadow-xl backdrop-blur-lg dark:border-slate-700/50 dark:bg-slate-800/80 dark:shadow-slate-900/50"
+    >
+      <a href="index.html" class="group flex items-center gap-3">
+        <div
+          class="rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 p-3 transition-transform duration-200 group-hover:scale-105"
+        >
+          <i class="fa-solid fa-indian-rupee-sign text-2xl text-white"></i>
+        </div>
+        <div>
+          <h1
+            class="bg-gradient-to-r from-blue-600 to-indigo-700 bg-clip-text text-2xl font-bold text-transparent dark:from-blue-500 dark:to-indigo-600"
+          >
+            Finance Flow
+          </h1>
+          <p class="text-xs font-semibold text-slate-600 dark:text-slate-400">
+            Smart Personal Finance Management
+          </p>
+        </div>
+      </a>
+      <div class="flex items-center gap-4">
+        <label class="toggle">
+          <input type="checkbox" id="darkModeToggle" />
+          <span class="slider">
+            <i class="fa-solid fa-moon"></i>
+            <i class="fa-solid fa-sun"></i>
+          </span>
+        </label>
+        <button
+          class="flex transform items-center gap-2 rounded-xl px-4 py-2.5 text-blue-600 ring-2 ring-blue-600 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-lg dark:text-blue-400 dark:ring-blue-400 dark:hover:bg-blue-900/20"
+        >
+          <i class="fa-solid fa-download"></i>
+          <p class="font-medium">Export Data</p>
+        </button>
+        <button
+          class="flex transform items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 px-5 py-2.5 font-medium text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-700 hover:to-indigo-800 hover:shadow-xl"
+          id="addTransaction"
+        >
+          <i class="fa-solid fa-plus text-sm"></i>
+          <p>Add Transaction</p>
+        </button>
+      </div>
+    </header>
+
+    <!-- Component: Main Application Layout -->
+    <main class="flex gap-4 px-5 py-3 pb-5">
+      <!-- Sub-Component: Left Sidebar -->
+      <aside
+        class="h-[calc(100vh-8.5rem)] flex-shrink-0 rounded-2xl border border-white/20 bg-white/80 px-5 py-6 shadow-xl backdrop-blur-lg dark:border-slate-700/50 dark:bg-slate-800/80 dark:shadow-slate-900/50"
+      >
+        <div class="flex h-full flex-col justify-between gap-4">
+          <!-- Section: Navigation & Search -->
+          <section class="flex flex-grow flex-col gap-4">
+            <div class="group relative flex w-full">
+              <i
+                class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-blue-600 transition-colors duration-200 dark:text-blue-400"
+              ></i>
+              <input
+                type="text"
+                placeholder="Search Transactions..."
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-10 pr-4 text-slate-700 outline-none transition-all duration-200 placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200 dark:placeholder:text-slate-500 dark:focus:border-blue-400 dark:focus:ring-blue-800"
+              />
+            </div>
+            <div class="flex flex-col gap-1">
+              <button
+                class="group flex w-full items-center gap-3 rounded-xl p-3 text-left transition-all duration-200 hover:scale-[1.02] hover:bg-gradient-to-r hover:from-blue-500 hover:to-indigo-600 hover:text-white hover:shadow-lg focus:bg-gradient-to-r focus:from-blue-600 focus:to-indigo-700 focus:text-white focus:shadow-lg"
+                id="sideDashboard"
+              >
+                <i
+                  class="fa-solid fa-chart-pie text-slate-500 transition-colors duration-200 group-hover:text-white group-focus:text-white dark:text-slate-400"
+                ></i>
+                <p
+                  class="font-semibold text-slate-700 transition-colors duration-200 group-hover:text-white group-focus:text-white dark:text-slate-300"
+                >
+                  Dashboard
+                </p>
+              </button>
+              <button
+                class="group flex w-full items-center gap-3 rounded-xl p-3 text-left transition-all duration-200 hover:scale-[1.02] hover:bg-gradient-to-r hover:from-blue-500 hover:to-indigo-600 hover:text-white hover:shadow-lg focus:bg-gradient-to-r focus:from-blue-600 focus:to-indigo-700 focus:text-white focus:shadow-lg"
+                id="sideTransactions"
+              >
+                <i
+                  class="fa-solid fa-exchange-alt text-slate-500 transition-colors duration-200 group-hover:text-white group-focus:text-white dark:text-slate-400"
+                ></i>
+                <p
+                  class="font-semibold text-slate-700 transition-colors duration-200 group-hover:text-white group-focus:text-white dark:text-slate-300"
+                >
+                  Transactions
+                </p>
+              </button>
+              <button
+                class="group flex w-full items-center gap-3 rounded-xl p-3 text-left transition-all duration-200 hover:scale-[1.02] hover:bg-gradient-to-r hover:from-blue-500 hover:to-indigo-600 hover:text-white hover:shadow-lg focus:bg-gradient-to-r focus:from-blue-600 focus:to-indigo-700 focus:text-white focus:shadow-lg"
+                id="sideReports"
+              >
+                <i
+                  class="fa-solid fa-chart-bar text-slate-500 transition-colors duration-200 group-hover:text-white group-focus:text-white dark:text-slate-400"
+                ></i>
+                <p
+                  class="font-semibold text-slate-700 transition-colors duration-200 group-hover:text-white group-focus:text-white dark:text-slate-300"
+                >
+                  Reports
+                </p>
+              </button>
+              <button
+                class="group flex w-full items-center gap-3 rounded-xl p-3 text-left transition-all duration-200 hover:scale-[1.02] hover:bg-gradient-to-r hover:from-blue-500 hover:to-indigo-600 hover:text-white hover:shadow-lg focus:bg-gradient-to-r focus:from-blue-600 focus:to-indigo-700 focus:text-white focus:shadow-lg"
+                id="sideBudget"
+              >
+                <i
+                  class="fa-solid fa-bullseye text-slate-500 transition-colors duration-200 group-hover:text-white group-focus:text-white dark:text-slate-400"
+                ></i>
+                <p
+                  class="font-semibold text-slate-700 transition-colors duration-200 group-hover:text-white group-focus:text-white dark:text-slate-300"
+                >
+                  Budget
+                </p>
+              </button>
+              <button
+                class="group flex w-full items-center gap-3 rounded-xl p-3 text-left transition-all duration-200 hover:scale-[1.02] hover:bg-gradient-to-r hover:from-blue-500 hover:to-indigo-600 hover:text-white hover:shadow-lg focus:bg-gradient-to-r focus:from-blue-600 focus:to-indigo-700 focus:text-white focus:shadow-lg"
+                id="sideSettings"
+              >
+                <i
+                  class="fa-solid fa-gear text-slate-500 transition-colors duration-200 group-hover:text-white group-focus:text-white dark:text-slate-400"
+                ></i>
+                <p
+                  class="font-semibold text-slate-700 transition-colors duration-200 group-hover:text-white group-focus:text-white dark:text-slate-300"
+                >
+                  Settings
+                </p>
+              </button>
+            </div>
+          </section>
+
+          <!-- Section: Total Balance Card -->
+          <div
+            class="rounded-xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 p-5 shadow-lg"
+          >
+            <p
+              class="text-sm font-medium uppercase tracking-wider text-blue-100"
+            >
+              TOTAL BALANCE
+            </p>
+            <p class="mb-3 mt-2 text-3xl font-bold text-white">₹0.00</p>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-chart-column text-sm text-orange-400"></i>
+              <p class="text-sm text-blue-200">Start adding transactions</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Sub-Component: Main Content Area -->
+      <aside
+        class="flex flex-1 flex-col rounded-2xl border border-white/20 bg-white/80 shadow-xl backdrop-blur-lg dark:border-slate-700/50 dark:bg-slate-800/80 dark:shadow-slate-900/50"
+      >
+        <!-- Section: Dynamic Content - Empty State -->
+        <div
+          id="emptyStateMain"
+          class="flex flex-1 items-center justify-center p-8"
+        >
+          <div
+            class="mx-auto flex max-w-md flex-col items-center justify-center text-center"
+          >
+            <div
+              class="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-900/30 dark:to-indigo-900/30"
+            >
+              <i
+                class="fa-solid fa-receipt text-3xl text-blue-600 dark:text-blue-400"
+              ></i>
+            </div>
+            <h3
+              class="mb-4 text-2xl font-bold text-slate-800 dark:text-slate-200"
+            >
+              No Transactions Yet
+            </h3>
+            <p class="mb-6 leading-relaxed text-slate-600 dark:text-slate-400">
+              Start tracking your finances by clicking the "Add Transaction"
+              button.
+            </p>
+            <button
+              class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 px-6 py-3 font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-700 hover:to-indigo-800 hover:shadow-lg"
+              id="addTransaction"
+            >
+              <i class="fa-solid fa-plus text-sm"></i>
+              Add Your First Transaction
+            </button>
+          </div>
+        </div>
+
+        <!-- Section: Dynamic Content - Transactions List -->
+        <div id="allTransactions" class="hidden">
+          <div class="sticky top-0 flex w-full flex-col">
+            <div
+              class="flex items-center justify-between border-b border-slate-100 p-5 dark:border-slate-600"
+            >
+              <div class="flex items-center gap-3">
+                <div class="rounded-lg bg-blue-100 p-2 dark:bg-blue-600">
+                  <i
+                    class="fa-solid fa-exchange-alt text-blue-600 dark:text-slate-100"
+                  ></i>
+                </div>
+                <div>
+                  <h2
+                    class="text-xl font-semibold text-slate-800 dark:text-slate-300"
+                  >
+                    Transactions
+                  </h2>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Manage your financial records
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button
+                  class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-600 focus:bg-blue-50 focus:text-blue-600 dark:text-slate-300 dark:hover:bg-blue-600 dark:hover:text-blue-200 dark:focus:bg-blue-600 dark:focus:text-blue-200"
+                >
+                  <i class="fa-solid fa-filter text-xs"></i>
+                  Filter
+                </button>
+                <button
+                  class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-600 focus:bg-blue-50 focus:text-blue-600 dark:text-slate-300 dark:hover:bg-blue-600 dark:hover:text-blue-200 dark:focus:bg-blue-600 dark:focus:text-blue-200"
+                >
+                  <i class="fa-solid fa-sort text-xs"></i>
+                  Sort
+                </button>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1 p-4" id="mainEntryContainer"></div>
+            <div class="mt-6 hidden text-center" id="loadMoreButton">
+              <button
+                class="rounded-lg border border-blue-600 px-6 py-3 text-sm font-medium text-blue-600 transition-colors hover:bg-blue-50 dark:hover:bg-blue-600 dark:hover:text-blue-200"
+              >
+                <i class="fa-solid fa-chevron-down mr-2"></i>
+                Load More Transactions
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Dynamic Content - Reports View -->
+        <div id="reports" class="hidden">
+          <div class="space-y-6 p-3">
+            <div
+              class="rounded-2xl bg-white p-6 shadow-lg dark:bg-slate-800 dark:ring-2 dark:ring-slate-700"
+            >
+              <div class="mb-6 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <div class="rounded-md bg-blue-100 p-2 dark:bg-blue-600">
+                    <i
+                      class="fa-solid fa-chart-line text-blue-600 dark:text-blue-100"
+                    ></i>
+                  </div>
+                  <div>
+                    <h3
+                      class="text-xl font-bold text-slate-800 dark:text-slate-300"
+                    >
+                      Reports
+                    </h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                      Monthly expense trends
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <select
+                    class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:focus:ring-blue-400"
+                  >
+                    <option>Last 6 Months</option>
+                    <option>Last 12 Months</option>
+                    <option>This Year</option>
+                  </select>
+                </div>
+              </div>
+              <div
+                class="relative h-80 rounded-xl border-2 border-dashed border-slate-300 bg-gradient-to-br from-slate-50 to-slate-100 dark:border-slate-700 dark:from-slate-800 dark:to-slate-900"
+              >
+                <div
+                  class="absolute inset-0 flex flex-col items-center justify-center"
+                  id="emptyStateChart"
+                >
+                  <div
+                    class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-600"
+                  >
+                    <i
+                      class="fa-solid fa-chart-line text-2xl text-blue-600 dark:text-slate-300"
+                    ></i>
+                  </div>
+                  <h4
+                    class="mb-2 text-lg font-semibold text-slate-700 dark:text-slate-300"
+                  >
+                    Chart Loading...
+                  </h4>
+                  <p
+                    class="max-w-xs text-center text-sm text-slate-500 dark:text-slate-400"
+                  >
+                    Your expense visualization will appear here once you add
+                    your transactions
+                  </p>
+                  <div class="mt-4 flex items-center gap-1">
+                    <div
+                      class="h-2 w-2 animate-pulse rounded-full bg-blue-600"
+                    ></div>
+                    <div
+                      class="h-2 w-2 animate-pulse rounded-full bg-blue-600"
+                      style="animation-delay: 0.2s"
+                    ></div>
+                    <div
+                      class="h-2 w-2 animate-pulse rounded-full bg-blue-600"
+                      style="animation-delay: 0.4s"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <div
+                class="rounded-2xl bg-white p-6 shadow-lg dark:bg-slate-800 dark:ring-2 dark:ring-slate-700"
+              >
+                <div class="mb-6 flex items-center justify-between">
+                  <div>
+                    <h3
+                      class="text-lg font-bold text-slate-800 dark:text-slate-300"
+                    >
+                      Category Breakdown
+                    </h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                      Expense distribution
+                    </p>
+                  </div>
+                  <div
+                    class="flex h-8 w-8 items-center justify-center rounded-full bg-purple-100 dark:bg-purple-600"
+                  >
+                    <i
+                      class="fa-solid fa-chart-pie text-sm text-purple-600 dark:text-purple-100"
+                    ></i>
+                  </div>
+                </div>
+                <div
+                  class="relative h-64 rounded-xl border-2 border-dashed border-purple-300 bg-gradient-to-br from-purple-50 to-indigo-50 dark:border-slate-700 dark:from-slate-800 dark:to-slate-900"
+                >
+                  <div
+                    class="absolute inset-0 flex flex-col items-center justify-center"
+                    id="emptyStateChart"
+                  >
+                    <div
+                      class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-purple-100 dark:bg-purple-600"
+                    >
+                      <i
+                        class="fa-solid fa-chart-pie text-lg text-purple-600 dark:text-purple-100"
+                      ></i>
+                    </div>
+                    <h4
+                      class="mb-1 text-base font-semibold text-slate-700 dark:text-slate-300"
+                    >
+                      No Data Available
+                    </h4>
+                    <p
+                      class="text-center text-xs text-slate-500 dark:text-slate-400"
+                    >
+                      Add transactions to see category breakdown
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="rounded-2xl bg-white p-6 shadow-lg dark:bg-slate-800 dark:ring-2 dark:ring-slate-700"
+              >
+                <div class="mb-6 flex items-center justify-between">
+                  <div>
+                    <h3
+                      class="text-lg font-bold text-slate-800 dark:text-slate-300"
+                    >
+                      Weekly Activity
+                    </h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                      Transaction volume
+                    </p>
+                  </div>
+                  <div
+                    class="flex h-8 w-8 items-center justify-center rounded-full bg-green-100 dark:bg-green-600"
+                  >
+                    <i
+                      class="fa-solid fa-chart-bar text-sm text-green-600 dark:text-green-100"
+                    ></i>
+                  </div>
+                </div>
+                <div
+                  class="relative h-64 rounded-xl border-2 border-dashed border-green-300 bg-gradient-to-br from-green-50 to-emerald-50 dark:border-slate-700 dark:from-slate-800 dark:to-slate-900"
+                >
+                  <div
+                    class="absolute inset-0 flex flex-col items-center justify-center"
+                    id="emptyStateChart"
+                  >
+                    <div
+                      class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-green-100 dark:bg-green-600"
+                    >
+                      <i
+                        class="fa-solid fa-chart-bar text-lg text-green-600 dark:text-green-100"
+                      ></i>
+                    </div>
+                    <h4
+                      class="mb-1 text-base font-semibold text-slate-700 dark:text-slate-300"
+                    >
+                      Coming Soon
+                    </h4>
+                    <p
+                      class="text-center text-xs text-slate-500 dark:text-slate-400"
+                    >
+                      Weekly transaction analytics
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="rounded-2xl bg-white p-6 shadow-lg dark:bg-slate-800 dark:ring-2 dark:ring-slate-700"
+            >
+              <div class="mb-6 flex items-center justify-between">
+                <div>
+                  <h3
+                    class="text-xl font-bold text-slate-800 dark:text-slate-300"
+                  >
+                    Income vs Expenses Trend
+                  </h3>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Monthly comparison over time
+                  </p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="flex items-center gap-2">
+                    <div class="h-3 w-3 rounded-full bg-green-500"></div>
+                    <span class="text-xs text-slate-600 dark:text-slate-300"
+                      >Income</span
+                    >
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <div class="h-3 w-3 rounded-full bg-red-500"></div>
+                    <span class="text-xs text-slate-600 dark:text-slate-300"
+                      >Expenses</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div
+                class="relative h-96 rounded-xl border-2 border-dashed border-blue-300 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:border-slate-700 dark:from-slate-800 dark:to-slate-900"
+              >
+                <div
+                  class="absolute inset-0 flex flex-col items-center justify-center"
+                  id="emptyStateChart"
+                >
+                  <div class="mb-4 flex items-center gap-4">
+                    <div
+                      class="flex h-14 w-14 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-600"
+                    >
+                      <i
+                        class="fa-solid fa-chart-area text-xl text-blue-600 dark:text-blue-100"
+                      ></i>
+                    </div>
+                    <div class="text-center">
+                      <h4
+                        class="text-lg font-semibold text-slate-700 dark:text-slate-300"
+                      >
+                        Trend Analysis
+                      </h4>
+                      <p class="text-sm text-slate-500 dark:text-slate-400">
+                        Visualize your financial patterns
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex items-end gap-2 opacity-30">
+                    <div class="h-8 w-3 rounded-t bg-green-400"></div>
+                    <div class="h-12 w-3 rounded-t bg-green-400"></div>
+                    <div class="h-10 w-3 rounded-t bg-green-400"></div>
+                    <div class="h-16 w-3 rounded-t bg-green-400"></div>
+                    <div class="h-14 w-3 rounded-t bg-green-400"></div>
+                    <div class="h-11 w-3 rounded-t bg-green-400"></div>
+                    <div class="h-6 w-3 rounded-t bg-red-400"></div>
+                    <div class="h-8 w-3 rounded-t bg-red-400"></div>
+                    <div class="h-4 w-3 rounded-t bg-red-400"></div>
+                    <div class="h-10 w-3 rounded-t bg-red-400"></div>
+                    <div class="h-7 w-3 rounded-t bg-red-400"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Dynamic Content - Dashboard View -->
+        <div id="dashboard" class="hidden">
+          <div
+            class="flex flex-shrink-0 items-center gap-2 px-6 py-6 text-slate-800 dark:text-slate-300"
+          >
+            <div class="rounded-md bg-blue-100 p-2 dark:bg-blue-600">
+              <i
+                class="fa-solid fa-chart-pie text-blue-600 dark:text-blue-100"
+              ></i>
+            </div>
+            <div>
+              <h2
+                class="text-xl font-semibold text-slate-800 dark:text-slate-300"
+              >
+                Dashboard
+              </h2>
+              <h2 class="underline-text text-slate-500 dark:text-slate-400">
+                Manage Your Transactions
+              </h2>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 gap-6 px-6 md:grid-cols-3">
+            <div
+              class="relative overflow-hidden rounded-2xl border border-blue-200/50 bg-gradient-to-br from-blue-50 via-blue-100 to-indigo-100 p-6 text-slate-800 shadow-lg transition-all duration-300 dark:border-transparent dark:from-blue-600 dark:via-blue-700 dark:to-indigo-800 dark:text-white dark:shadow-xl"
+            >
+              <div class="relative z-10">
+                <div class="mb-4 flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600/10 backdrop-blur-sm transition-colors duration-300 dark:bg-white/20"
+                    >
+                      <i
+                        class="fa-solid fa-wallet text-xl text-blue-600 transition-colors duration-300 dark:text-white"
+                      ></i>
+                    </div>
+                    <div>
+                      <p
+                        class="text-sm font-medium text-blue-700 transition-colors duration-300 dark:text-blue-100"
+                      >
+                        Total Balance
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <h3
+                    class="text-3xl font-bold tracking-tight text-slate-900 transition-colors duration-300 dark:text-white"
+                  >
+                    ₹ 0.00
+                  </h3>
+                  <div class="flex items-center gap-2">
+                    <div
+                      class="flex items-center gap-1 rounded-full bg-blue-600/10 px-2 py-1 transition-colors duration-300 dark:bg-blue-200/60"
+                    >
+                      <i
+                        class="fa-solid fa-arrow-up text-xs text-blue-600 transition-colors duration-300 dark:text-blue-700"
+                      ></i>
+                      <span
+                        class="text-xs font-semibold text-blue-600 transition-colors duration-300 dark:text-blue-700"
+                        >0.0%</span
+                      >
+                    </div>
+                    <span
+                      class="text-xs text-blue-500 transition-colors duration-300 dark:text-blue-200"
+                      >vs last month</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div
+                class="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-blue-200/20 transition-colors duration-300 dark:bg-white/5"
+              ></div>
+              <div
+                class="absolute -bottom-6 -left-6 h-32 w-32 rounded-full bg-blue-200/20 transition-colors duration-300 dark:bg-white/5"
+              ></div>
+            </div>
+            <div
+              class="relative overflow-hidden rounded-2xl border border-emerald-200/50 bg-gradient-to-br from-emerald-50 via-green-100 to-teal-100 p-6 text-slate-800 shadow-lg transition-all duration-300 dark:border-transparent dark:from-emerald-500 dark:via-green-600 dark:to-teal-700 dark:text-white dark:shadow-xl"
+            >
+              <div class="relative z-10">
+                <div class="mb-4 flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-600/10 backdrop-blur-sm transition-colors duration-300 dark:bg-white/20"
+                    >
+                      <i
+                        class="fa-solid fa-arrow-up text-xl text-emerald-600 transition-colors duration-300 dark:text-white"
+                      ></i>
+                    </div>
+                    <div>
+                      <p
+                        class="text-sm font-medium text-emerald-700 transition-colors duration-300 dark:text-green-100"
+                      >
+                        Total Income
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <h3
+                    class="text-3xl font-bold tracking-tight text-slate-900 transition-colors duration-300 dark:text-white"
+                  >
+                    ₹ 0.00
+                  </h3>
+                  <div class="flex items-center gap-2">
+                    <div
+                      class="flex items-center gap-1 rounded-full bg-emerald-600/10 px-2 py-1 transition-colors duration-300 dark:bg-green-200/60"
+                    >
+                      <i
+                        class="fa-solid fa-arrow-up text-xs text-emerald-600 transition-colors duration-300 dark:text-green-700"
+                      ></i>
+                      <span
+                        class="text-xs font-semibold text-emerald-600 transition-colors duration-300 dark:text-green-700"
+                        >0.0%</span
+                      >
+                    </div>
+                    <span
+                      class="text-xs text-emerald-500 transition-colors duration-300 dark:text-green-200"
+                      >vs last month</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div
+                class="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-emerald-200/20 transition-colors duration-300 dark:bg-white/5"
+              ></div>
+              <div
+                class="absolute -bottom-6 -left-6 h-32 w-32 rounded-full bg-emerald-200/20 transition-colors duration-300 dark:bg-white/5"
+              ></div>
+            </div>
+            <div
+              class="relative overflow-hidden rounded-2xl border border-red-200/50 bg-gradient-to-br from-red-50 via-rose-100 to-pink-100 p-6 text-slate-800 shadow-lg transition-all duration-300 dark:border-transparent dark:from-red-500 dark:via-rose-600 dark:to-pink-700 dark:text-white dark:shadow-xl"
+            >
+              <div class="relative z-10">
+                <div class="mb-4 flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="flex h-12 w-12 items-center justify-center rounded-xl bg-red-600/10 backdrop-blur-sm transition-colors duration-300 dark:bg-white/20"
+                    >
+                      <i
+                        class="fa-solid fa-arrow-up text-xl text-red-600 transition-colors duration-300 dark:text-white"
+                      ></i>
+                    </div>
+                    <div>
+                      <p
+                        class="text-sm font-medium text-red-700 transition-colors duration-300 dark:text-red-100"
+                      >
+                        Total Expenses
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <h3
+                    class="text-3xl font-bold tracking-tight text-slate-900 transition-colors duration-300 dark:text-white"
+                  >
+                    ₹ 0.00
+                  </h3>
+                  <div class="flex items-center gap-2">
+                    <div
+                      class="flex items-center gap-1 rounded-full bg-red-600/10 px-2 py-1 transition-colors duration-300 dark:bg-red-200/60"
+                    >
+                      <i
+                        class="fa-solid fa-arrow-down text-xs text-red-600 transition-colors duration-300 dark:text-red-700"
+                      ></i>
+                      <span
+                        class="text-xs font-semibold text-red-600 transition-colors duration-300 dark:text-red-700"
+                        >0.0%</span
+                      >
+                    </div>
+                    <span
+                      class="text-xs text-red-500 transition-colors duration-300 dark:text-red-200"
+                      >vs last month</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div
+                class="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-red-200/20 transition-colors duration-300 dark:bg-white/5"
+              ></div>
+              <div
+                class="absolute -bottom-6 -left-6 h-32 w-32 rounded-full bg-red-200/20 transition-colors duration-300 dark:bg-white/5"
+              ></div>
+            </div>
+          </div>
+          <!-- Section: Quick Stats -->
+          <div id="quick-stats">
+            <div class="px-6 pb-2 pt-4 dark:bg-slate-800">
+              <div class="mb-3 flex items-center justify-between">
+                <div>
+                  <h3
+                    class="text-xl font-bold text-slate-800 dark:text-slate-300"
+                  >
+                    Quick Stats
+                  </h3>
+                  <p class="text-sm text-slate-700 dark:text-slate-400">
+                    Monthly trends and comparisons
+                  </p>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                <div
+                  class="rounded-xl border border-green-100 bg-gradient-to-br from-green-50 to-emerald-50 p-4 dark:border-green-700 dark:from-green-600 dark:to-emerald-600"
+                >
+                  <div class="mb-3 flex items-center justify-between">
+                    <div
+                      class="flex h-10 w-10 items-center justify-center rounded-lg bg-green-100 dark:bg-green-500/60"
+                    >
+                      <i
+                        class="fa-solid fa-arrow-up text-green-600 dark:text-green-100"
+                      ></i>
+                    </div>
+                    <div
+                      class="flex items-center gap-1 rounded-full bg-green-500/50 px-2 py-1 text-xs font-semibold text-white"
+                    >
+                      <span>0.0%</span>
+                    </div>
+                  </div>
+                  <div>
+                    <p
+                      class="underline-text text-slate-600 dark:text-green-200"
+                    >
+                      Income Growth
+                    </p>
+                    <p class="text-lg font-bold text-slate-800 dark:text-white">
+                      ₹ 0.00
+                    </p>
+                    <p
+                      class="text-xs font-medium text-green-600 dark:text-green-100"
+                    >
+                      vs last month
+                    </p>
+                  </div>
+                </div>
+                <div
+                  class="rounded-xl border border-red-100 bg-gradient-to-br from-red-50 to-rose-50 p-4 dark:border-red-700 dark:from-red-600 dark:to-rose-600"
+                >
+                  <div class="mb-3 flex items-center justify-between">
+                    <div
+                      class="flex h-10 w-10 items-center justify-center rounded-lg bg-red-100 dark:bg-red-500/60"
+                    >
+                      <i
+                        class="fa-solid fa-arrow-down text-red-600 dark:text-red-100"
+                      ></i>
+                    </div>
+                    <div
+                      class="flex items-center gap-1 rounded-full bg-red-500/50 px-2 py-1 text-xs font-semibold text-white"
+                    >
+                      <span>0.0%</span>
+                    </div>
+                  </div>
+                  <div>
+                    <p
+                      class="underline-text font-medium text-slate-600 dark:text-red-200"
+                    >
+                      Expense Control
+                    </p>
+                    <p class="text-lg font-bold text-slate-800 dark:text-white">
+                      ₹ 0.00
+                    </p>
+                    <p
+                      class="text-xs font-medium text-red-600 dark:text-red-100"
+                    >
+                      vs last month
+                    </p>
+                  </div>
+                </div>
+                <div
+                  class="rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 to-indigo-50 p-4 dark:border-blue-700 dark:from-blue-600 dark:to-indigo-600"
+                >
+                  <div class="mb-3 flex items-center justify-between">
+                    <div
+                      class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-500/60"
+                    >
+                      <i
+                        class="fa-solid fa-piggy-bank text-blue-600 dark:text-blue-100"
+                      ></i>
+                    </div>
+                    <div
+                      class="flex items-center gap-1 rounded-full bg-blue-500/60 px-2 py-1 text-xs font-semibold text-white"
+                    >
+                      <span>0.0%</span>
+                    </div>
+                  </div>
+                  <div>
+                    <p
+                      class="underline-text font-medium text-slate-600 dark:text-blue-200"
+                    >
+                      Savings Rate
+                    </p>
+                    <p class="text-lg font-bold text-slate-800 dark:text-white">
+                      0.0%
+                    </p>
+                    <p
+                      class="text-xs font-medium text-blue-600 dark:text-blue-100"
+                    >
+                      of total income
+                    </p>
+                  </div>
+                </div>
+                <div
+                  class="rounded-xl border border-purple-100 bg-gradient-to-br from-purple-50 to-violet-50 p-4 dark:border-purple-700 dark:from-purple-600 dark:to-violet-600"
+                >
+                  <div class="mb-3 flex items-center justify-between">
+                    <div
+                      class="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-500/60"
+                    >
+                      <i
+                        class="fa-solid fa-chart-bar text-purple-600 dark:text-purple-100"
+                      ></i>
+                    </div>
+                    <div
+                      class="flex items-center gap-1 rounded-full bg-purple-500/60 px-2 py-1 text-xs font-semibold text-white"
+                    >
+                      <span>0.0%</span>
+                    </div>
+                  </div>
+                  <div>
+                    <p
+                      class="underline-text font-medium text-slate-600 dark:text-purple-100"
+                    >
+                      Transactions
+                    </p>
+                    <p class="text-lg font-bold text-slate-800 dark:text-white">
+                      0
+                    </p>
+                    <p
+                      class="text-xs font-medium text-purple-600 dark:text-purple-100"
+                    >
+                      this month
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Dynamic Content - Budget View -->
+        <div id="budget" class="hidden">
+          <div class="sticky top-0 z-[1000] flex w-full flex-col">
+            <div
+              class="flex items-center justify-between border-b border-slate-100 p-5 dark:border-slate-600"
+            >
+              <div class="flex items-center gap-3">
+                <div class="rounded-lg bg-purple-100 p-2 dark:bg-purple-600">
+                  <i
+                    class="fa-solid fa-bullseye text-purple-600 dark:text-slate-100"
+                  ></i>
+                </div>
+                <div>
+                  <h2
+                    class="text-xl font-semibold text-slate-800 dark:text-slate-300"
+                  >
+                    Budget Management
+                  </h2>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Track and manage your spending limits
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <select
+                  class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-purple-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:focus:ring-purple-400"
+                >
+                  <option>This Month</option>
+                  <option>Last Month</option>
+                  <option>Next Month</option>
+                  <option>Custom Range</option>
+                </select>
+                <button
+                  class="flex items-center gap-2 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-700 px-4 py-2 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+                  id="createBudgetBtn"
+                >
+                  <i class="fa-solid fa-plus text-xs"></i>
+                  Create Budget
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-6 p-6">
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+              <div
+                class="relative overflow-hidden rounded-2xl border border-purple-200/50 bg-gradient-to-br from-purple-50 via-purple-100 to-indigo-100 p-6 shadow-lg transition-all duration-300 dark:border-transparent dark:from-purple-600 dark:via-purple-700 dark:to-indigo-800 dark:shadow-xl"
+              >
+                <div class="relative z-10">
+                  <div class="mb-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-600/10 backdrop-blur-sm transition-colors duration-300 dark:bg-white/20"
+                      >
+                        <i
+                          class="fa-solid fa-wallet text-xl text-purple-600 transition-colors duration-300 dark:text-white"
+                        ></i>
+                      </div>
+                      <div>
+                        <p
+                          class="text-sm font-medium text-purple-700 transition-colors duration-300 dark:text-purple-100"
+                        >
+                          Total Budget
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="space-y-2">
+                    <h3
+                      class="text-3xl font-bold tracking-tight text-slate-900 transition-colors duration-300 dark:text-white"
+                    >
+                      ₹ 0.00
+                    </h3>
+                    <div class="flex items-center gap-2">
+                      <div
+                        class="flex items-center gap-1 rounded-full bg-purple-600/10 px-2 py-1 transition-colors duration-300 dark:bg-purple-200/60"
+                      >
+                        <span
+                          class="text-xs font-semibold text-purple-600 transition-colors duration-300 dark:text-purple-700"
+                          >0 Categories</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-purple-200/20 transition-colors duration-300 dark:bg-white/5"
+                ></div>
+                <div
+                  class="absolute -bottom-6 -left-6 h-32 w-32 rounded-full bg-purple-200/20 transition-colors duration-300 dark:bg-white/5"
+                ></div>
+              </div>
+              <div
+                class="relative overflow-hidden rounded-2xl border border-red-200/50 bg-gradient-to-br from-red-50 via-red-100 to-rose-100 p-6 shadow-lg transition-all duration-300 dark:border-transparent dark:from-red-600 dark:via-red-700 dark:to-rose-800 dark:shadow-xl"
+              >
+                <div class="relative z-10">
+                  <div class="mb-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="flex h-12 w-12 items-center justify-center rounded-xl bg-red-600/10 backdrop-blur-sm transition-colors duration-300 dark:bg-white/20"
+                      >
+                        <i
+                          class="fa-solid fa-arrow-down text-xl text-red-600 transition-colors duration-300 dark:text-white"
+                        ></i>
+                      </div>
+                      <div>
+                        <p
+                          class="text-sm font-medium text-red-700 transition-colors duration-300 dark:text-red-100"
+                        >
+                          Total Spent
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="space-y-2">
+                    <h3
+                      class="text-3xl font-bold tracking-tight text-slate-900 transition-colors duration-300 dark:text-white"
+                    >
+                      ₹ 0.00
+                    </h3>
+                    <div class="flex items-center gap-2">
+                      <div
+                        class="flex items-center gap-1 rounded-full bg-red-600/10 px-2 py-1 transition-colors duration-300 dark:bg-red-200/60"
+                      >
+                        <span
+                          class="text-xs font-semibold text-red-600 transition-colors duration-300 dark:text-red-700"
+                          >0.0% of budget</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-red-200/20 transition-colors duration-300 dark:bg-white/5"
+                ></div>
+                <div
+                  class="absolute -bottom-6 -left-6 h-32 w-32 rounded-full bg-red-200/20 transition-colors duration-300 dark:bg-white/5"
+                ></div>
+              </div>
+              <div
+                class="relative overflow-hidden rounded-2xl border border-green-200/50 bg-gradient-to-br from-green-50 via-green-100 to-emerald-100 p-6 shadow-lg transition-all duration-300 dark:border-transparent dark:from-green-600 dark:via-green-700 dark:to-emerald-800 dark:shadow-xl"
+              >
+                <div class="relative z-10">
+                  <div class="mb-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="flex h-12 w-12 items-center justify-center rounded-xl bg-green-600/10 backdrop-blur-sm transition-colors duration-300 dark:bg-white/20"
+                      >
+                        <i
+                          class="fa-solid fa-piggy-bank text-xl text-green-600 transition-colors duration-300 dark:text-white"
+                        ></i>
+                      </div>
+                      <div>
+                        <p
+                          class="text-sm font-medium text-green-700 transition-colors duration-300 dark:text-green-100"
+                        >
+                          Remaining
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="space-y-2">
+                    <h3
+                      class="text-3xl font-bold tracking-tight text-slate-900 transition-colors duration-300 dark:text-white"
+                    >
+                      ₹ 0.00
+                    </h3>
+                    <div class="flex items-center gap-2">
+                      <div
+                        class="flex items-center gap-1 rounded-full bg-green-600/10 px-2 py-1 transition-colors duration-300 dark:bg-green-200/60"
+                      >
+                        <span
+                          class="text-xs font-semibold text-green-600 transition-colors duration-300 dark:text-green-700"
+                          >100% left</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-green-200/20 transition-colors duration-300 dark:bg-white/5"
+                ></div>
+                <div
+                  class="absolute -bottom-6 -left-6 h-32 w-32 rounded-full bg-green-200/20 transition-colors duration-300 dark:bg-white/5"
+                ></div>
+              </div>
+            </div>
+            <!-- Section: Budget Categories -->
+            <div
+              class="rounded-2xl bg-white p-6 shadow-lg dark:bg-slate-800 dark:ring-2 dark:ring-slate-700"
+            >
+              <div class="mb-6 flex items-center justify-between">
+                <div>
+                  <h3
+                    class="text-lg font-bold text-slate-800 dark:text-slate-300"
+                  >
+                    Budget Categories
+                  </h3>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Monitor your spending across different categories
+                  </p>
+                </div>
+                <button
+                  class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-slate-50 hover:text-purple-600 focus:bg-slate-50 focus:text-purple-600 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-purple-400 dark:focus:bg-slate-700 dark:focus:text-purple-400"
+                >
+                  <i class="fa-solid fa-sort text-xs"></i>
+                  Sort by Progress
+                </button>
+              </div>
+              <!-- Sub-Section: Budget Empty State -->
+              <div
+                id="budgetEmptyState"
+                class="flex flex-col items-center justify-center py-12"
+              >
+                <div
+                  class="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-purple-100 to-indigo-100 dark:from-purple-900/30 dark:to-indigo-900/30"
+                >
+                  <i
+                    class="fa-solid fa-bullseye text-3xl text-purple-600 dark:text-purple-400"
+                  ></i>
+                </div>
+                <h4
+                  class="mb-4 text-xl font-bold text-slate-800 dark:text-slate-200"
+                >
+                  No Budgets Created Yet
+                </h4>
+                <p
+                  class="mb-6 max-w-md text-center leading-relaxed text-slate-600 dark:text-slate-400"
+                >
+                  Start managing your finances by creating budget limits for
+                  different spending categories.
+                </p>
+                <button
+                  class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-700 px-6 py-3 font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:from-purple-700 hover:to-indigo-800 hover:shadow-lg"
+                  id="createFirstBudgetBtn"
+                >
+                  <i class="fa-solid fa-plus text-sm"></i>
+                  Create Your First Budget
+                </button>
+              </div>
+              <!-- Sub-Section: Dynamic Budget Categories List -->
+              <div id="budgetCategoriesList" class="hidden space-y-4">
+                <div
+                  class="group relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-5 transition-all duration-200 hover:border-purple-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
+                >
+                  <div class="mb-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-100 dark:bg-orange-900/30"
+                      >
+                        <i
+                          class="fa-solid fa-utensils text-orange-600 dark:text-orange-400"
+                        ></i>
+                      </div>
+                      <div>
+                        <h4
+                          class="font-semibold text-slate-800 dark:text-slate-200"
+                        >
+                          Food & Dining
+                        </h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">
+                          ₹2,450 of ₹5,000 spent
+                        </p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <div class="text-right">
+                        <p
+                          class="text-lg font-bold text-slate-800 dark:text-slate-200"
+                        >
+                          ₹2,550
+                        </p>
+                        <p class="text-xs text-green-600 dark:text-green-400">
+                          49% remaining
+                        </p>
+                      </div>
+                      <button
+                        class="opacity-0 transition-opacity group-hover:opacity-100"
+                      >
+                        <i
+                          class="fa-solid fa-ellipsis-v text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
+                        ></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="relative">
+                    <div
+                      class="h-3 rounded-full bg-slate-200 dark:bg-slate-700"
+                    >
+                      <div
+                        class="h-3 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 transition-all duration-500"
+                        style="width: 49%"
+                      ></div>
+                    </div>
+                    <div
+                      class="mt-2 flex justify-between text-xs text-slate-500 dark:text-slate-400"
+                    >
+                      <span>₹0</span>
+                      <span
+                        class="font-medium text-orange-600 dark:text-orange-400"
+                        >49% used</span
+                      >
+                      <span>₹5,000</span>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="group relative overflow-hidden rounded-xl border border-red-200 bg-red-50 p-5 transition-all duration-200 hover:border-red-300 hover:shadow-md dark:border-red-800 dark:bg-red-900/20"
+                >
+                  <div class="mb-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="flex h-10 w-10 items-center justify-center rounded-lg bg-red-100 dark:bg-red-900/30"
+                      >
+                        <i
+                          class="fa-solid fa-shopping-bag text-red-600 dark:text-red-400"
+                        ></i>
+                      </div>
+                      <div>
+                        <h4
+                          class="font-semibold text-slate-800 dark:text-slate-200"
+                        >
+                          Shopping
+                        </h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">
+                          ₹3,200 of ₹3,000 spent
+                        </p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <div class="text-right">
+                        <p
+                          class="text-lg font-bold text-red-600 dark:text-red-400"
+                        >
+                          -₹200
+                        </p>
+                        <p class="text-xs text-red-600 dark:text-red-400">
+                          107% over budget!
+                        </p>
+                      </div>
+                      <button
+                        class="opacity-0 transition-opacity group-hover:opacity-100"
+                      >
+                        <i
+                          class="fa-solid fa-ellipsis-v text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
+                        ></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="relative">
+                    <div
+                      class="h-3 rounded-full bg-slate-200 dark:bg-slate-700"
+                    >
+                      <div
+                        class="h-3 rounded-full bg-gradient-to-r from-red-500 to-red-600 transition-all duration-500"
+                        style="width: 100%"
+                      ></div>
+                    </div>
+                    <div
+                      class="mt-2 flex justify-between text-xs text-slate-500 dark:text-slate-400"
+                    >
+                      <span>₹0</span>
+                      <span class="font-medium text-red-600 dark:text-red-400"
+                        >Over by 7%</span
+                      >
+                      <span>₹3,000</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Section: Budget Analytics -->
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <div
+                class="rounded-2xl bg-white p-6 shadow-lg dark:bg-slate-800 dark:ring-2 dark:ring-slate-700"
+              >
+                <div class="mb-6 flex items-center justify-between">
+                  <div>
+                    <h3
+                      class="text-lg font-bold text-slate-800 dark:text-slate-300"
+                    >
+                      Spending Trends
+                    </h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                      Daily spending vs budget limits
+                    </p>
+                  </div>
+                  <div
+                    class="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-600"
+                  >
+                    <i
+                      class="fa-solid fa-chart-line text-sm text-blue-600 dark:text-blue-100"
+                    ></i>
+                  </div>
+                </div>
+                <div
+                  class="relative h-64 rounded-xl border-2 border-dashed border-blue-300 bg-gradient-to-br from-blue-50 to-indigo-50 dark:border-slate-700 dark:from-slate-800 dark:to-slate-900"
+                >
+                  <div
+                    class="absolute inset-0 flex flex-col items-center justify-center"
+                  >
+                    <div
+                      class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-600"
+                    >
+                      <i
+                        class="fa-solid fa-chart-line text-lg text-blue-600 dark:text-blue-100"
+                      ></i>
+                    </div>
+                    <h4
+                      class="mb-1 text-base font-semibold text-slate-700 dark:text-slate-300"
+                    >
+                      Chart Available Soon
+                    </h4>
+                    <p
+                      class="text-center text-xs text-slate-500 dark:text-slate-400"
+                    >
+                      Track your spending patterns against budget limits
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="rounded-2xl bg-white p-6 shadow-lg dark:bg-slate-800 dark:ring-2 dark:ring-slate-700"
+              >
+                <div class="mb-6 flex items-center justify-between">
+                  <div>
+                    <h3
+                      class="text-lg font-bold text-slate-800 dark:text-slate-300"
+                    >
+                      Budget Health Score
+                    </h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                      Overall budget performance
+                    </p>
+                  </div>
+                  <div
+                    class="flex h-8 w-8 items-center justify-center rounded-full bg-green-100 dark:bg-green-600"
+                  >
+                    <i
+                      class="fa-solid fa-heart-pulse text-sm text-green-600 dark:text-green-100"
+                    ></i>
+                  </div>
+                </div>
+                <div class="text-center">
+                  <div class="relative mx-auto mb-6 h-32 w-32">
+                    <svg
+                      class="h-32 w-32 -rotate-90 transform"
+                      viewBox="0 0 120 120"
+                    >
+                      <circle
+                        cx="60"
+                        cy="60"
+                        r="50"
+                        stroke="currentColor"
+                        stroke-width="8"
+                        fill="transparent"
+                        class="text-slate-200 dark:text-slate-700"
+                      />
+                      <circle
+                        cx="60"
+                        cy="60"
+                        r="50"
+                        stroke="currentColor"
+                        stroke-width="8"
+                        fill="transparent"
+                        stroke-linecap="round"
+                        class="text-green-500 transition-all duration-1000"
+                        style="
+                          stroke-dasharray: 314.16;
+                          stroke-dashoffset: 157.08;
+                        "
+                      />
+                    </svg>
+                    <div
+                      class="absolute inset-0 flex flex-col items-center justify-center"
+                    >
+                      <span
+                        class="text-2xl font-bold text-slate-800 dark:text-slate-200"
+                        >85</span
+                      >
+                      <span
+                        class="text-xs font-medium text-slate-500 dark:text-slate-400"
+                        >SCORE</span
+                      >
+                    </div>
+                  </div>
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between text-sm">
+                      <span class="text-slate-600 dark:text-slate-400"
+                        >On Track Categories</span
+                      >
+                      <span
+                        class="font-semibold text-green-600 dark:text-green-400"
+                        >4 of 5</span
+                      >
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                      <span class="text-slate-600 dark:text-slate-400"
+                        >Average Utilization</span
+                      >
+                      <span
+                        class="font-semibold text-blue-600 dark:text-blue-400"
+                        >68%</span
+                      >
+                    </div>
+                    <div class="flex items-center justify-between text-sm">
+                      <span class="text-slate-600 dark:text-slate-400"
+                        >Over-budget Items</span
+                      >
+                      <span class="font-semibold text-red-600 dark:text-red-400"
+                        >1</span
+                      >
+                    </div>
+                  </div>
+                  <div
+                    class="mt-4 rounded-lg bg-green-50 p-3 dark:bg-green-900/20"
+                  >
+                    <p
+                      class="text-sm font-medium text-green-700 dark:text-green-300"
+                    >
+                      Good job! You're managing your budget well.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Section: Quick Actions -->
+            <div
+              class="rounded-2xl bg-gradient-to-r from-purple-50 to-indigo-50 p-6 dark:from-purple-900/20 dark:to-indigo-900/20"
+            >
+              <div class="mb-4">
+                <h3
+                  class="text-lg font-bold text-slate-800 dark:text-slate-300"
+                >
+                  Quick Actions
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                  Manage your budgets efficiently
+                </p>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <button
+                  class="flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:bg-slate-800"
+                >
+                  <div
+                    class="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-600"
+                  >
+                    <i
+                      class="fa-solid fa-plus text-purple-600 dark:text-purple-100"
+                    ></i>
+                  </div>
+                  <div class="text-left">
+                    <p class="font-semibold text-slate-800 dark:text-slate-200">
+                      Add Category
+                    </p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                      Create new budget
+                    </p>
+                  </div>
+                </button>
+                <button
+                  class="flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:bg-slate-800"
+                >
+                  <div
+                    class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-600"
+                  >
+                    <i
+                      class="fa-solid fa-edit text-blue-600 dark:text-blue-100"
+                    ></i>
+                  </div>
+                  <div class="text-left">
+                    <p class="font-semibold text-slate-800 dark:text-slate-200">
+                      Edit Limits
+                    </p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                      Adjust amounts
+                    </p>
+                  </div>
+                </button>
+                <button
+                  class="flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:bg-slate-800"
+                >
+                  <div
+                    class="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-100 dark:bg-orange-600"
+                  >
+                    <i
+                      class="fa-solid fa-bell text-orange-600 dark:text-orange-100"
+                    ></i>
+                  </div>
+                  <div class="text-left">
+                    <p class="font-semibold text-slate-800 dark:text-slate-200">
+                      Set Alerts
+                    </p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                      Budget warnings
+                    </p>
+                  </div>
+                </button>
+                <button
+                  class="flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md dark:bg-slate-800"
+                >
+                  <div
+                    class="flex h-10 w-10 items-center justify-center rounded-lg bg-green-100 dark:bg-green-600"
+                  >
+                    <i
+                      class="fa-solid fa-download text-green-600 dark:text-green-100"
+                    ></i>
+                  </div>
+                  <div class="text-left">
+                    <p class="font-semibold text-slate-800 dark:text-slate-200">
+                      Export Report
+                    </p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                      Budget analysis
+                    </p>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Dynamic Content - Settings View -->
+        <div id="settings" class="hidden">
+          <div class="sticky top-0 flex w-full flex-col">
+            <div
+              class="flex items-center justify-between border-b border-slate-100 p-5 dark:border-slate-600"
+            >
+              <div class="flex items-center gap-3">
+                <div class="rounded-lg bg-slate-100 p-2 dark:bg-slate-600">
+                  <i
+                    class="fa-solid fa-gear text-slate-600 dark:text-slate-100"
+                  ></i>
+                </div>
+                <div>
+                  <h2
+                    class="text-xl font-semibold text-slate-800 dark:text-slate-300"
+                  >
+                    Settings
+                  </h2>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Customize your Finance Flow experience
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-6 p-6">
+            <!-- Sub-Section: Appearance Settings -->
+            <div
+              class="rounded-2xl bg-white p-6 shadow-lg dark:bg-slate-800 dark:ring-2 dark:ring-slate-700"
+            >
+              <div class="mb-6 flex items-center gap-3">
+                <div
+                  class="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-600"
+                >
+                  <i
+                    class="fa-solid fa-palette text-purple-600 dark:text-purple-100"
+                  ></i>
+                </div>
+                <div>
+                  <h3
+                    class="text-lg font-bold text-slate-800 dark:text-slate-300"
+                  >
+                    Appearance
+                  </h3>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Customize the look and feel
+                  </p>
+                </div>
+              </div>
+              <div class="space-y-6">
+                <div class="space-y-3">
+                  <label
+                    class="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                  >
+                    Theme
+                  </label>
+                  <div class="grid grid-cols-3 gap-3">
+                    <button
+                      class="group flex flex-col items-center gap-2 rounded-xl border-2 border-blue-500 bg-blue-50 p-4 transition-all duration-200 hover:shadow-md dark:border-blue-400 dark:bg-blue-900/20"
+                    >
+                      <div
+                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500"
+                      >
+                        <i class="fa-solid fa-sun text-sm text-white"></i>
+                      </div>
+                      <span
+                        class="text-sm font-medium text-blue-600 dark:text-blue-400"
+                        >Light</span
+                      >
+                    </button>
+                    <button
+                      class="group flex flex-col items-center gap-2 rounded-xl border-2 border-slate-300 bg-slate-50 p-4 transition-all duration-200 hover:border-slate-400 hover:shadow-md dark:border-slate-600 dark:bg-slate-700 dark:hover:border-slate-500"
+                    >
+                      <div
+                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-700 dark:bg-slate-300"
+                      >
+                        <i
+                          class="fa-solid fa-moon text-sm text-white dark:text-slate-800"
+                        ></i>
+                      </div>
+                      <span
+                        class="text-sm font-medium text-slate-600 dark:text-slate-300"
+                        >Dark</span
+                      >
+                    </button>
+                    <button
+                      class="group flex flex-col items-center gap-2 rounded-xl border-2 border-slate-300 bg-slate-50 p-4 transition-all duration-200 hover:border-slate-400 hover:shadow-md dark:border-slate-600 dark:bg-slate-700 dark:hover:border-slate-500"
+                    >
+                      <div
+                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-r from-blue-500 to-slate-700"
+                      >
+                        <i
+                          class="fa-solid fa-circle-half-stroke text-sm text-white"
+                        ></i>
+                      </div>
+                      <span
+                        class="text-sm font-medium text-slate-600 dark:text-slate-300"
+                        >Auto</span
+                      >
+                    </button>
+                  </div>
+                </div>
+                <div class="space-y-3">
+                  <label
+                    class="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                  >
+                    Accent Color
+                  </label>
+                  <div class="flex items-center gap-3">
+                    <div class="flex gap-2">
+                      <button
+                        class="h-8 w-8 rounded-full bg-blue-500 ring-2 ring-blue-500 ring-offset-2 ring-offset-white transition-all hover:scale-110 dark:ring-offset-slate-800"
+                      ></button>
+                      <button
+                        class="h-8 w-8 rounded-full bg-purple-500 ring-2 ring-transparent ring-offset-2 ring-offset-white transition-all hover:scale-110 hover:ring-purple-500 dark:ring-offset-slate-800"
+                      ></button>
+                      <button
+                        class="h-8 w-8 rounded-full bg-green-500 ring-2 ring-transparent ring-offset-2 ring-offset-white transition-all hover:scale-110 hover:ring-green-500 dark:ring-offset-slate-800"
+                      ></button>
+                      <button
+                        class="h-8 w-8 rounded-full bg-red-500 ring-2 ring-transparent ring-offset-2 ring-offset-white transition-all hover:scale-110 hover:ring-red-500 dark:ring-offset-slate-800"
+                      ></button>
+                      <button
+                        class="h-8 w-8 rounded-full bg-orange-500 ring-2 ring-transparent ring-offset-2 ring-offset-white transition-all hover:scale-110 hover:ring-orange-500 dark:ring-offset-slate-800"
+                      ></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="font-medium text-slate-700 dark:text-slate-300">
+                      Compact Mode
+                    </p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                      Reduce spacing for more content
+                    </p>
+                  </div>
+                  <label class="toggle">
+                    <input type="checkbox" />
+                    <span class="slider">
+                      <i class="fa-solid fa-check"></i>
+                      <i class="fa-solid fa-times"></i>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <!-- Sub-Section: Currency & Format Settings -->
+            <div
+              class="rounded-2xl bg-white p-6 shadow-lg dark:bg-slate-800 dark:ring-2 dark:ring-slate-700"
+            >
+              <div class="mb-6 flex items-center gap-3">
+                <div
+                  class="flex h-10 w-10 items-center justify-center rounded-lg bg-green-100 dark:bg-green-600"
+                >
+                  <i
+                    class="fa-solid fa-indian-rupee-sign text-green-600 dark:text-green-100"
+                  ></i>
+                </div>
+                <div>
+                  <h3
+                    class="text-lg font-bold text-slate-800 dark:text-slate-300"
+                  >
+                    Currency & Format
+                  </h3>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Configure display preferences
+                  </p>
+                </div>
+              </div>
+              <div class="space-y-6">
+                <div class="space-y-2">
+                  <label
+                    class="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                  >
+                    Primary Currency
+                  </label>
+                  <select
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-800 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-blue-400 dark:focus:ring-blue-800"
+                  >
+                    <option value="INR">₹ Indian Rupee (INR)</option>
+                    <option value="USD">$ US Dollar (USD)</option>
+                    <option value="EUR">€ Euro (EUR)</option>
+                    <option value="GBP">£ British Pound (GBP)</option>
+                    <option value="JPY">¥ Japanese Yen (JPY)</option>
+                  </select>
+                </div>
+                <div class="space-y-2">
+                  <label
+                    class="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                  >
+                    Number Format
+                  </label>
+                  <select
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-800 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-blue-400 dark:focus:ring-blue-800"
+                  >
+                    <option value="indian">₹1,23,456.78 (Indian)</option>
+                    <option value="international">
+                      ₹123,456.78 (International)
+                    </option>
+                    <option value="european">₹123.456,78 (European)</option>
+                  </select>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="font-medium text-slate-700 dark:text-slate-300">
+                      Show Decimal Places
+                    </p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                      Display amounts with decimal precision
+                    </p>
+                  </div>
+                  <label class="toggle">
+                    <input type="checkbox" checked />
+                    <span class="slider">
+                      <i class="fa-solid fa-check"></i>
+                      <i class="fa-solid fa-times"></i>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <!-- Sub-Section: Data & Privacy Settings -->
+            <div
+              class="rounded-2xl bg-white p-6 shadow-lg dark:bg-slate-800 dark:ring-2 dark:ring-slate-700"
+            >
+              <div class="mb-6 flex items-center gap-3">
+                <div
+                  class="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-100 dark:bg-orange-600"
+                >
+                  <i
+                    class="fa-solid fa-shield text-orange-600 dark:text-orange-100"
+                  ></i>
+                </div>
+                <div>
+                  <h3
+                    class="text-lg font-bold text-slate-800 dark:text-slate-300"
+                  >
+                    Data Management
+                  </h3>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Manage your financial data
+                  </p>
+                </div>
+              </div>
+              <div class="space-y-6">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="font-medium text-slate-700 dark:text-slate-300">
+                      Auto-save Transactions
+                    </p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                      Automatically save data to browser storage
+                    </p>
+                  </div>
+                  <label class="toggle">
+                    <input type="checkbox" checked />
+                    <span class="slider">
+                      <i class="fa-solid fa-check"></i>
+                      <i class="fa-solid fa-times"></i>
+                    </span>
+                  </label>
+                </div>
+                <div class="space-y-3">
+                  <label
+                    class="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                  >
+                    Export Options
+                  </label>
+                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <button
+                      class="flex items-center gap-2 rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-700 transition-all duration-200 hover:bg-slate-100 hover:shadow-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600"
+                    >
+                      <i class="fa-solid fa-file-csv text-green-600"></i>
+                      Export CSV
+                    </button>
+                    <button
+                      class="flex items-center gap-2 rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-700 transition-all duration-200 hover:bg-slate-100 hover:shadow-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600"
+                    >
+                      <i class="fa-solid fa-file-excel text-green-700"></i>
+                      Export Excel
+                    </button>
+                    <button
+                      class="flex items-center gap-2 rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-700 transition-all duration-200 hover:bg-slate-100 hover:shadow-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600"
+                    >
+                      <i class="fa-solid fa-file-pdf text-red-600"></i>
+                      Export PDF
+                    </button>
+                  </div>
+                </div>
+                <div class="space-y-3">
+                  <label
+                    class="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                  >
+                    Data Backup & Restore
+                  </label>
+                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <button
+                      class="flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-medium text-blue-700 transition-all duration-200 hover:bg-blue-100 hover:shadow-sm dark:border-blue-600 dark:bg-blue-900/20 dark:text-blue-300 dark:hover:bg-blue-900/30"
+                    >
+                      <i class="fa-solid fa-cloud-arrow-up"></i>
+                      Backup Data
+                    </button>
+                    <button
+                      class="flex items-center gap-2 rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-700 transition-all duration-200 hover:bg-slate-100 hover:shadow-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-300 dark:hover:bg-slate-600"
+                    >
+                      <i class="fa-solid fa-cloud-arrow-down"></i>
+                      Restore Data
+                    </button>
+                  </div>
+                </div>
+                <div
+                  class="rounded-lg border border-red-200 bg-red-50 p-4 dark:border-red-800 dark:bg-red-900/20"
+                >
+                  <div class="flex items-start gap-3">
+                    <div
+                      class="flex h-8 w-8 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/50"
+                    >
+                      <i
+                        class="fa-solid fa-exclamation-triangle text-sm text-red-600 dark:text-red-400"
+                      ></i>
+                    </div>
+                    <div class="flex-1">
+                      <h4 class="font-semibold text-red-800 dark:text-red-200">
+                        Danger Zone
+                      </h4>
+                      <p class="text-sm text-red-600 dark:text-red-300">
+                        These actions cannot be undone. Please proceed with
+                        caution.
+                      </p>
+                      <div class="mt-3 flex gap-2">
+                        <button
+                          class="rounded-lg bg-red-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700"
+                        >
+                          Clear All Data
+                        </button>
+                        <button
+                          class="rounded-lg border border-red-300 bg-white px-3 py-2 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 dark:border-red-600 dark:bg-slate-800 dark:text-red-400 dark:hover:bg-red-900/20"
+                        >
+                          Reset Settings
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Sub-Section: Notifications Settings -->
+            <div
+              class="rounded-2xl bg-white p-6 shadow-lg dark:bg-slate-800 dark:ring-2 dark:ring-slate-700"
+            >
+              <div class="mb-6 flex items-center gap-3">
+                <div
+                  class="flex h-10 w-10 items-center justify-center rounded-lg bg-yellow-100 dark:bg-yellow-600"
+                >
+                  <i
+                    class="fa-solid fa-bell text-yellow-600 dark:text-yellow-100"
+                  ></i>
+                </div>
+                <div>
+                  <h3
+                    class="text-lg font-bold text-slate-800 dark:text-slate-300"
+                  >
+                    Notifications
+                  </h3>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Manage alert preferences
+                  </p>
+                </div>
+              </div>
+              <div class="space-y-6">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="font-medium text-slate-700 dark:text-slate-300">
+                      Budget Alerts
+                    </p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                      Notify when approaching budget limits
+                    </p>
+                  </div>
+                  <label class="toggle">
+                    <input type="checkbox" checked />
+                    <span class="slider">
+                      <i class="fa-solid fa-check"></i>
+                      <i class="fa-solid fa-times"></i>
+                    </span>
+                  </label>
+                </div>
+                <div class="space-y-2">
+                  <label
+                    class="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                  >
+                    Alert Threshold
+                  </label>
+                  <select
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-800 transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-blue-400 dark:focus:ring-blue-800"
+                  >
+                    <option value="75">75% of budget</option>
+                    <option value="80" selected>80% of budget</option>
+                    <option value="85">85% of budget</option>
+                    <option value="90">90% of budget</option>
+                    <option value="95">95% of budget</option>
+                  </select>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="font-medium text-slate-700 dark:text-slate-300">
+                      Daily Summary
+                    </p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                      Show daily transaction summary
+                    </p>
+                  </div>
+                  <label class="toggle">
+                    <input type="checkbox" />
+                    <span class="slider">
+                      <i class="fa-solid fa-check"></i>
+                      <i class="fa-solid fa-times"></i>
+                    </span>
+                  </label>
+                </div>
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="font-medium text-slate-700 dark:text-slate-300">
+                      Monthly Reports
+                    </p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                      Generate monthly financial reports
+                    </p>
+                  </div>
+                  <label class="toggle">
+                    <input type="checkbox" checked />
+                    <span class="slider">
+                      <i class="fa-solid fa-check"></i>
+                      <i class="fa-solid fa-times"></i>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            <!-- Sub-Section: About Section -->
+            <div
+              class="rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 p-6 dark:from-blue-900/20 dark:to-indigo-900/20"
+            >
+              <div class="mb-4 flex items-center gap-3">
+                <div
+                  class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-600"
+                >
+                  <i
+                    class="fa-solid fa-info text-blue-600 dark:text-blue-100"
+                  ></i>
+                </div>
+                <div>
+                  <h3
+                    class="text-lg font-bold text-slate-800 dark:text-slate-300"
+                  >
+                    About Finance Flow
+                  </h3>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Application information
+                  </p>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div
+                  class="rounded-lg bg-white p-4 shadow-sm dark:bg-slate-800"
+                >
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="flex h-8 w-8 items-center justify-center rounded-lg bg-green-100 dark:bg-green-600"
+                    >
+                      <i
+                        class="fa-solid fa-code text-sm text-green-600 dark:text-green-100"
+                      ></i>
+                    </div>
+                    <div>
+                      <p
+                        class="font-semibold text-slate-800 dark:text-slate-300"
+                      >
+                        Version 1.0.0
+                      </p>
+                      <p class="text-xs text-slate-500 dark:text-slate-400">
+                        Frontend Demo
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="rounded-lg bg-white p-4 shadow-sm dark:bg-slate-800"
+                >
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-600"
+                    >
+                      <i
+                        class="fa-solid fa-database text-sm text-purple-600 dark:text-purple-100"
+                      ></i>
+                    </div>
+                    <div>
+                      <p
+                        class="font-semibold text-slate-800 dark:text-slate-300"
+                      >
+                        Local Storage
+                      </p>
+                      <p class="text-xs text-slate-500 dark:text-slate-400">
+                        Browser Only
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Sub-Component: Right Sidebar / Recent Activity -->
+      <aside
+        class="flex h-[calc(100vh-8.5rem)] w-[19rem] flex-shrink-0 flex-col rounded-2xl border border-white/20 bg-white/80 shadow-xl backdrop-blur-lg dark:border-slate-700/50 dark:bg-slate-800/80 dark:shadow-slate-900/50"
+      >
+        <div
+          class="sticky top-0 flex items-center gap-3 border-b border-slate-200 p-4 dark:border-slate-700"
+        >
+          <div
+            class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-600"
+          >
+            <i
+              class="fa-solid fa-clock-rotate-left text-sm text-blue-600 dark:text-blue-100"
+            ></i>
+          </div>
+          <div class="flex flex-col">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200">
+                Recent Activity
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400">
+                Your latest transactions
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- Section: Recent Activity - Empty State -->
+        <div
+          class="flex flex-1 items-center justify-center p-6"
+          id="sideEntryEmpty"
+        >
+          <div class="text-center">
+            <div
+              class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-700 dark:to-slate-600"
+            >
+              <i
+                class="fa-solid fa-clock text-xl text-slate-400 dark:text-slate-500"
+              ></i>
+            </div>
+            <h4
+              class="mb-2 text-lg font-semibold text-slate-800 dark:text-slate-200"
+            >
+              No Recent Activity
+            </h4>
+            <p
+              class="text-sm leading-relaxed text-slate-600 dark:text-slate-400"
+            >
+              Your recent transactions will appear here once you start adding
+              them
+            </p>
+          </div>
+        </div>
+        <!-- Section: Recent Activity - Dynamic Entries -->
+        <div class="w-[19rem] flex-shrink-0">
+          <div id="sideEntryContainer" class="flex flex-col gap-2 p-2"></div>
+        </div>
+        <div class="p-4">
+          <button
+            class="flex hidden w-full transform items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 px-4 py-2.5 font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+            id="viewAllTransactions"
+          >
+            <i class="fa-solid fa-list text-sm"></i>
+            <span>View All Transactions</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Modal Component: Add Transaction -->
+    <div id="transactionModal" class="hidden">
+      <div
+        class="fixed inset-0 z-10 flex items-center justify-center bg-black/60 py-8 backdrop-blur-sm"
+        id="addModalBackdrop"
+      >
+        <div
+          class="hover:shadow-3xl mx-4 max-h-[90vh] w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-800/80"
+        >
+          <div class="mb-6 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div
+                class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 shadow-lg"
+              >
+                <i class="fas fa-plus text-white"></i>
+              </div>
+              <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-300">
+                Add Transaction
+              </h2>
+            </div>
+            <button
+              class="flex h-10 w-10 items-center justify-center rounded-full text-slate-400 transition-all duration-200 hover:bg-slate-100 hover:text-slate-600"
+              id="closeAddTransactionModal"
+            >
+              <i class="fas fa-times text-lg"></i>
+            </button>
+          </div>
+          <form class="space-y-5" id="transactionForm">
+            <div class="space-y-2">
+              <label
+                class="flex items-center gap-2 text-sm font-semibold text-slate-700"
+              >
+                <i
+                  class="fas fa-exchange-alt text-blue-600 dark:text-blue-500"
+                ></i>
+                <p class="dark:text-slate-300">Transaction Type</p>
+                <span class="text-red-500">*</span>
+              </label>
+              <div
+                class="flex gap-2 rounded-xl bg-slate-100 p-1 dark:bg-slate-900"
+                id="modalIncExp"
+              >
+                <button
+                  type="button"
+                  class="transaction-type-btn flex flex-1 items-center justify-center gap-2 rounded-lg bg-white px-4 py-3 text-sm font-semibold text-slate-600 transition-all duration-200 hover:bg-slate-400 hover:text-white hover:shadow-sm dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-500"
+                  data-type="expense"
+                >
+                  <i class="fas fa-arrow-down"></i>
+                  Expense
+                </button>
+                <button
+                  type="button"
+                  class="transaction-type-btn flex flex-1 items-center justify-center gap-2 rounded-lg bg-white px-4 py-3 text-sm font-semibold text-slate-600 transition-all duration-200 hover:bg-slate-400 hover:text-white hover:shadow-sm dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-500"
+                  data-type="income"
+                >
+                  <i class="fas fa-arrow-up"></i>
+                  Income
+                </button>
+              </div>
+              <input
+                type="hidden"
+                name="type"
+                id="transactionType"
+                value="expense"
+              />
+            </div>
+            <div class="flex gap-2">
+              <div class="space-y-2">
+                <label
+                  class="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
+                >
+                  <i
+                    class="fas fa-indian-rupee-sign text-blue-600 dark:text-blue-500"
+                  ></i>
+                  <p>Amount</p>
+                  <span class="text-red-500">*</span>
+                </label>
+                <div class="relative">
+                  <input
+                    type="number"
+                    name="amount"
+                    min="0"
+                    step="0.10"
+                    class="no-spinner w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 placeholder-slate-400 transition-all duration-200 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:placeholder-slate-500 dark:ring-blue-600"
+                    placeholder="₹ 0.00"
+                    id="amountInput"
+                  />
+                  <div
+                    class="absolute right-2 top-1/2 flex -translate-y-1/2 flex-col gap-0.5"
+                  >
+                    <button
+                      type="button"
+                      id="stepUpBtn"
+                      class="flex h-6 w-6 items-center justify-center rounded-md"
+                    >
+                      <i
+                        class="fa-solid fa-chevron-up text-xs text-slate-500 dark:text-slate-400"
+                      ></i>
+                    </button>
+                    <button
+                      type="button"
+                      id="stepDownBtn"
+                      class="flex h-6 w-6 items-center justify-center rounded-md"
+                    >
+                      <i
+                        class="fa-solid fa-chevron-down text-xs text-slate-500 dark:text-slate-400"
+                      ></i>
+                    </button>
+                  </div>
+                </div>
+                <span id="amountError" class="hidden text-xs text-red-500">
+                  <i class="fas fa-exclamation-circle"></i> Please enter an
+                  amount
+                </span>
+              </div>
+              <div class="space-y-2">
+                <label
+                  class="flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-300"
+                >
+                  <i
+                    class="fas fa-calendar-alt text-blue-600 dark:text-blue-500"
+                  ></i>
+                  <p>Date</p>
+                  <span class="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  name="date"
+                  id="dateInput"
+                  class="w-full cursor-pointer rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 transition-all duration-200 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:placeholder-slate-500 dark:ring-blue-600"
+                  placeholder="Select a date"
+                  readonly
+                />
+                <span id="dateError" class="hidden text-xs text-red-500">
+                  <i class="fas fa-exclamation-circle"></i> Please select a date
+                </span>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <label
+                class="flex items-center gap-2 text-sm font-semibold text-slate-700"
+              >
+                <i class="fas fa-pen text-blue-600 dark:text-blue-500"></i>
+                <p class="dark:text-slate-300">Description</p>
+                <span class="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                name="description"
+                maxlength="100"
+                class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 placeholder-slate-400 transition-all duration-200 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:placeholder-slate-500 dark:ring-blue-600"
+                placeholder="What was this for?"
+                id="descInput"
+              />
+              <span id="descError" class="hidden text-xs text-red-500">
+                <i class="fas fa-exclamation-circle"></i> Description is
+                required.
+              </span>
+            </div>
+            <div class="relative space-y-2">
+              <label
+                class="flex items-center gap-2 text-sm font-semibold text-slate-700"
+              >
+                <i class="fas fa-tags text-blue-600 dark:text-blue-500"></i>
+                <p class="dark:text-slate-300">Category</p>
+                <span class="text-red-500">*</span>
+              </label>
+              <button
+                type="button"
+                class="flex w-full items-center justify-between rounded-xl border-2 border-slate-200 bg-slate-50 px-4 py-3 text-left text-slate-800 transition-all duration-200 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:ring-blue-600"
+                id="catButton"
+              >
+                <span
+                  class="text-slate-400 dark:text-slate-500"
+                  id="selectedCat"
+                  >Choose a category</span
+                >
+                <i
+                  class="fas fa-chevron-down text-slate-400 transition-transform duration-200"
+                  id="chevronIcon"
+                ></i>
+              </button>
+              <div
+                class="absolute bottom-full z-20 mb-1 hidden max-h-72 w-full overflow-hidden rounded-xl border-2 border-slate-200 bg-white shadow-xl dark:border-slate-600 dark:bg-slate-800"
+                id="categoryDropdown"
+              >
+                <div class="max-h-48 overflow-y-auto">
+                  <div class="py-1" id="allCategories">
+                    <button
+                      type="button"
+                      class="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-slate-100 dark:hover:bg-slate-700"
+                      data-value="Food"
+                      data-icon="fa-utensils"
+                      data-color="orange"
+                    >
+                      <div
+                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100 dark:bg-orange-900/30"
+                      >
+                        <i
+                          class="fa-solid fa-utensils text-sm text-orange-600 dark:text-orange-400"
+                        ></i>
+                      </div>
+                      <span
+                        class="font-medium text-slate-800 dark:text-slate-200"
+                        >Food & Dining</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      class="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-slate-100 dark:hover:bg-slate-700"
+                      data-value="Transport"
+                      data-icon="fa-car"
+                      data-color="purple"
+                    >
+                      <div
+                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-900/30"
+                      >
+                        <i
+                          class="fa-solid fa-car text-sm text-purple-600 dark:text-purple-400"
+                        ></i>
+                      </div>
+                      <span
+                        class="font-medium text-slate-800 dark:text-slate-200"
+                        >Transportation</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      class="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-slate-100 dark:hover:bg-slate-700"
+                      data-value="Shopping"
+                      data-icon="fa-shopping-bag"
+                      data-color="pink"
+                    >
+                      <div
+                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-pink-100 dark:bg-pink-900/30"
+                      >
+                        <i
+                          class="fa-solid fa-shopping-bag text-sm text-pink-600 dark:text-pink-400"
+                        ></i>
+                      </div>
+                      <span
+                        class="font-medium text-slate-800 dark:text-slate-200"
+                        >Shopping</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      class="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-slate-100 dark:hover:bg-slate-700"
+                      data-value="Bills"
+                      data-icon="fa-receipt"
+                      data-color="yellow"
+                    >
+                      <div
+                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-yellow-100 dark:bg-yellow-900/30"
+                      >
+                        <i
+                          class="fa-solid fa-receipt text-sm text-yellow-600 dark:text-yellow-400"
+                        ></i>
+                      </div>
+                      <span
+                        class="font-medium text-slate-800 dark:text-slate-200"
+                        >Bills & Utilities</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      class="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-slate-100 dark:hover:bg-slate-700"
+                      data-value="Health"
+                      data-icon="fa-hospital"
+                      data-color="red"
+                    >
+                      <div
+                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-red-100 dark:bg-red-900/30"
+                      >
+                        <i
+                          class="fa-solid fa-hospital text-sm text-red-600 dark:text-red-400"
+                        ></i>
+                      </div>
+                      <span
+                        class="font-medium text-slate-800 dark:text-slate-200"
+                        >Health & Medical</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      class="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-slate-100 dark:hover:bg-slate-700"
+                      data-value="Salary"
+                      data-icon="fa-indian-rupee-sign"
+                      data-color="green"
+                    >
+                      <div
+                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-green-100 dark:bg-green-900/30"
+                      >
+                        <i
+                          class="fa-solid fa-indian-rupee-sign text-sm text-green-600 dark:text-green-400"
+                        ></i>
+                      </div>
+                      <span
+                        class="font-medium text-slate-800 dark:text-slate-200"
+                        >Income</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      class="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-slate-100 dark:hover:bg-slate-700"
+                      data-value="Entertainment"
+                      data-icon="fa-film"
+                      data-color="indigo"
+                    >
+                      <div
+                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100 dark:bg-indigo-900/30"
+                      >
+                        <i
+                          class="fa-solid fa-film text-sm text-indigo-600 dark:text-indigo-400"
+                        ></i>
+                      </div>
+                      <span
+                        class="font-medium text-slate-800 dark:text-slate-200"
+                        >Entertainment</span
+                      >
+                    </button>
+                    <button
+                      type="button"
+                      class="flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors hover:bg-slate-100 dark:hover:bg-slate-700"
+                      data-value="Other"
+                      data-icon="fa-question"
+                      data-color="slate"
+                    >
+                      <div
+                        class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700"
+                      >
+                        <i
+                          class="fa-solid fa-question text-sm text-slate-600 dark:text-slate-400"
+                        ></i>
+                      </div>
+                      <span
+                        class="font-medium text-slate-800 dark:text-slate-200"
+                        >Other</span
+                      >
+                    </button>
+                  </div>
+                </div>
+                <div class="border-t border-slate-100 p-3">
+                  <button
+                    type="button"
+                    class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-blue-600 transition-colors hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-900/20"
+                    id="addCategoryBtn"
+                  >
+                    <div
+                      class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30"
+                    >
+                      <i
+                        class="fas fa-plus text-sm text-blue-600 dark:text-blue-400"
+                      ></i>
+                    </div>
+                    <span class="font-medium">Add Custom Category</span>
+                  </button>
+                </div>
+              </div>
+              <input type="hidden" name="category" id="categoryInput" />
+              <span id="catError" class="hidden text-xs text-red-500">
+                <i class="fas fa-exclamation-circle"></i> Please select a
+                category
+              </span>
+            </div>
+            <div class="flex gap-3 pt-4">
+              <button
+                type="button"
+                class="flex-1 rounded-xl border-2 border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700 transition-all duration-200 hover:bg-slate-50 focus:!outline-none focus:ring-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                id="closeAddTransactionModal"
+              >
+                <i class="fas fa-times mr-2"></i>
+                Cancel
+              </button>
+              <button
+                type="submit"
+                class="flex-1 transform rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-blue-300"
+                id="submitBtn"
+              >
+                <i class="fas fa-plus mr-2"></i>
+                Add Transaction
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Modal Component: Success Message -->
+      <div
+        class="fixed inset-0 z-20 flex hidden items-center justify-center bg-black/60 backdrop-blur-sm"
+        id="successModal"
+      >
+        <div
+          class="mx-4 w-full max-w-md scale-95 transform rounded-2xl bg-white p-6 shadow-2xl transition-all duration-300 dark:bg-slate-800"
+        >
+          <div class="mb-6 text-center">
+            <div
+              class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-600"
+            >
+              <i
+                class="fas fa-check text-2xl text-green-600 dark:text-green-100"
+              ></i>
+            </div>
+            <h3
+              class="mb-2 text-xl font-bold text-slate-800 dark:text-slate-300"
+            >
+              Transaction Added!
+            </h3>
+            <p class="text-slate-600 dark:text-slate-400">
+              Your transaction has been successfully recorded.
+            </p>
+          </div>
+          <div class="mb-6 rounded-xl bg-slate-50 p-4 dark:bg-slate-900">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div
+                  class="flex h-10 w-10 items-center justify-center rounded-lg"
+                  id="successIconContainer"
+                >
+                  <i id="successIcon"></i>
+                </div>
+                <div>
+                  <p
+                    class="font-semibold text-slate-800 dark:text-slate-300"
+                    id="successDesc"
+                  ></p>
+                  <div
+                    class="flex items-center gap-1 text-sm text-slate-500 dark:text-slate-400"
+                  >
+                    <p id="successCategory"></p>
+                    <p class="text-xl">•</p>
+                    <p id="successDate"></p>
+                  </div>
+                </div>
+              </div>
+              <p
+                class="text-lg font-bold dark:text-slate-300"
+                id="successAmount"
+              ></p>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <button
+              type="button"
+              class="flex-1 rounded-xl border-2 border-slate-300 bg-white px-4 py-2.5 font-semibold text-slate-700 transition-all duration-200 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+              id="closeSuccessModal"
+            >
+              Done
+            </button>
+            <button
+              type="button"
+              class="flex-1 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 px-4 py-2.5 font-semibold text-white transition-all duration-200 hover:shadow-lg dark:border-none"
+              id="addAnotherBtn"
+            >
+              <i class="fas fa-plus mr-2"></i>
+              Add Another
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Component: HTML Templates for Dynamic Content -->
+    <!--
+      These `<template>` tags contain reusable HTML snippets that will be cloned
+      and populated by JavaScript to dynamically render content without writing
+      HTML strings in the JS code.
+    -->
+    <template id="mainEntryCard">
+      <div
+        class="group rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition-shadow duration-200 hover:shadow-md dark:border-slate-700 dark:bg-slate-900"
+      >
+        <div class="flex items-center gap-4">
+          <div class="flex-shrink-0">
+            <div
+              class="flex h-12 w-12 items-center justify-center rounded-lg"
+              id="mainCardIconContainer"
+            >
+              <i class="text-lg" id="mainCardIcon"></i>
+            </div>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div
+              class="truncate text-lg font-semibold text-slate-900 dark:text-white"
+              id="mainCardDesc"
+            ></div>
+            <div class="flex items-center gap-2">
+              <div
+                class="mt-1 text-sm text-slate-500 dark:text-slate-400"
+                id="mainCardDate"
+              ></div>
+              <div class="rounded-full px-2 text-sm" id="mainCardCat"></div>
+            </div>
+          </div>
+          <div class="flex-shrink-0 text-right">
+            <div class="mb-2 text-lg font-bold" id="mainCardAmount"></div>
+            <div
+              class="flex gap-2 opacity-0 group-hover:opacity-100 group-focus:opacity-100"
+            >
+              <button
+                class="rounded-md bg-blue-100 px-3 py-1 text-xs text-blue-600 transition-colors duration-200 hover:bg-blue-200 dark:bg-blue-800 dark:text-blue-200 dark:hover:bg-blue-800/50"
+                id="editButton"
+              >
+                Edit
+              </button>
+              <button
+                class="rounded-md bg-red-100 px-3 py-1 text-xs text-red-600 transition-colors duration-200 hover:bg-red-200 dark:bg-red-800 dark:text-red-200 dark:hover:bg-red-800/50"
+                id="deleteButton"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template id="sideEntryCard">
+      <div class="group rounded-xl bg-white shadow-sm dark:bg-gray-900">
+        <div
+          class="flex items-center gap-3 rounded-xl bg-gray-50 p-3 transition-colors dark:bg-gray-900"
+        >
+          <div
+            class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg"
+            id="sideEntryIconContainer"
+          >
+            <i class="text-sm" id="sideEntryIcon"></i>
+          </div>
+          <div class="flex flex-1 items-start justify-between">
+            <div class="flex min-w-0 flex-1 flex-col gap-1">
+              <p
+                class="truncate text-sm font-semibold text-gray-800 dark:text-gray-100"
+                id="sideEntryDesc"
+              ></p>
+              <div class="flex items-center gap-2">
+                <span
+                  class="text-xs text-gray-500 dark:text-gray-400"
+                  id="sideEntryDate"
+                ></span>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-1">
+              <p class="text-sm font-bold" id="sideEntryAmount"></p>
+              <div
+                class="flex gap-1 opacity-0 group-hover:opacity-100 group-focus:opacity-100"
+              >
+                <button
+                  class="rounded bg-blue-100 px-2 py-0.5 text-xs text-blue-600 transition-colors duration-200 hover:bg-blue-200 dark:bg-blue-800 dark:text-blue-200 dark:hover:bg-blue-800/50"
+                  id="editButton"
+                >
+                  <i class="fa-solid fa-pen-to-square text-xs"></i>
+                </button>
+                <button
+                  class="rounded bg-red-100 px-2 py-0.5 text-xs text-red-600 transition-colors duration-200 hover:bg-red-200 dark:bg-red-800 dark:text-red-200 dark:hover:bg-red-800/50"
+                  id="deleteButton"
+                >
+                  <i class="fa-solid fa-trash text-xs"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- Tailwind Purge Protection: Prevents dynamic classes from being purged in production builds -->
+    <div
+      class="hidden bg-red-500 text-white ring-red-600 dark:bg-red-600"
+    ></div>
+    <div class="hidden h-9 w-9 rounded-full bg-red-200 dark:bg-red-600"></div>
+    <div class="bg-green-200 dark:bg-green-600"></div>
+  </body>
+  <script type="module" src="js/app.js"></script>
+</html>

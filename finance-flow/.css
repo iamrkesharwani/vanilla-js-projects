@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Enhanced Navigation Components */
+  .nav-item {
+    @apply flex w-full items-center gap-3 rounded-xl p-3 font-medium text-slate-600 transition-all duration-200 hover:text-slate-900 hover:bg-slate-50 hover:translate-x-1 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+  }
+  
+  .nav-item.active {
+    @apply bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/25;
+  }
+  
+  .nav-item i {
+    @apply text-base w-5 text-center;
+  }
+
+  /* Button Components */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 px-6 py-3 text-sm font-medium text-white shadow-lg transition-all duration-200 hover:from-blue-700 hover:to-indigo-800 hover:shadow-xl hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-xl border-2 border-blue-600/20 bg-white/50 px-6 py-3 text-sm font-medium text-blue-700 transition-all duration-200 hover:border-blue-600 hover:bg-blue-50 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+  }
+
+  /* Stats Card Component */
+  .stat-card {
+    @apply relative overflow-hidden rounded-xl p-6 text-white shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl;
+  }
+
+  /* Chart Container */
+  .chart-container {
+    @apply rounded-xl bg-white/80 backdrop-blur-lg p-6 shadow-lg border border-white/20;
+  }
+
+  /* Category Item */
+  .category-item {
+    @apply pb-4 last:border-b-0 border-b border-slate-200/50;
+  }
+
+  /* Transaction Item */
+  .transaction-item {
+    @apply pb-4 last:border-b-0 border-b border-slate-200/50 transition-all duration-200 hover:bg-slate-50/50 hover:-mx-4 hover:px-4 hover:rounded-xl;
+  }
+
+  /* Quick Action Button */
+  .quick-action-btn {
+    @apply flex w-full items-center gap-3 rounded-xl px-5 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white/25;
+  }
+
+  /* Balance Card */
+  .balance-card {
+    @apply relative overflow-hidden shadow-2xl;
+  }
+
+  /* Export Button */
+  .export-btn {
+    @apply flex items-center gap-3 rounded-xl px-6 py-3 border-2 border-blue-600/20 bg-white/50 text-blue-700 font-medium transition-all duration-300 hover:border-blue-600 hover:bg-blue-50 hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+  }
+
+  /* Add Button */
+  .add-btn {
+    @apply flex items-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 px-8 py-3 text-white font-medium transition-all duration-300 hover:from-blue-700 hover:to-indigo-800 hover:scale-105 hover:shadow-xl shadow-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+  }
+
+  /* Glass Effect Utility */
+  .glass-effect {
+    @apply bg-white/25 backdrop-blur-lg border border-white/20;
+  }
+
+  /* Custom Input Styling */
+  .search-input {
+    @apply w-full rounded-xl bg-slate-50/50 py-3 pl-12 pr-4 text-slate-700 placeholder:text-slate-400 border border-slate-200/50 focus:border-blue-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-100 transition-all duration-200;
+  }
+}
+
+@layer utilities {
+  /* Custom Animation Utilities */
+  .animate-slide-in {
+    animation: slideIn 0.6s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  /* Custom Shadow Utilities */
+  .shadow-glass {
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+  }
+
+  .shadow-card {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Backdrop Blur Utilities */
+  .backdrop-blur-glass {
+    backdrop-filter: blur(20px);
+  }
+
+  /* Custom Gradient Utilities */
+  .bg-gradient-dashboard {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .bg-gradient-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%);
+  }
+}
+
+/* Custom Keyframe Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Custom Scrollbar Styling */
+@layer base {
+  ::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-100 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-b from-blue-500 to-indigo-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply from-blue-600 to-indigo-700;
+  }
+}
