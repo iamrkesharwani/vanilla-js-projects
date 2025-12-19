@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Grade Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <style>
+      /* --- Base Styles --- */
+      body {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        overflow: hidden;
+      }
+
+      /* --- Glassmorphism Components --- */
+      .glass-card {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+      }
+
+      /* Metric cards for stats */
+      .stat-card {
+        background: linear-gradient(
+          135deg,
+          rgba(30, 58, 138, 0.3) 0%,
+          rgba(30, 41, 59, 0.3) 100%
+        );
+        border: 1px solid rgba(59, 130, 246, 0.3);
+      }
+
+      /* Individual student list items */
+      .student-card {
+        background: rgba(30, 41, 59, 0.4);
+        border: 1px solid rgba(71, 85, 105, 0.3);
+        transition: all 0.2s;
+      }
+
+      .student-card:hover {
+        background: rgba(30, 41, 59, 0.6);
+        border-color: rgba(59, 130, 246, 0.5);
+        transform: translateX(2px);
+      }
+
+      /* --- Custom Scrollbar Styling --- */
+      .scroll-container {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(59, 130, 246, 0.5) transparent;
+      }
+
+      .scroll-container::-webkit-scrollbar {
+        width: 4px;
+      }
+
+      .scroll-container::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .scroll-container::-webkit-scrollbar-thumb {
+        background: rgba(59, 130, 246, 0.5);
+        border-radius: 4px;
+      }
+
+      /* --- Interaction States --- */
+      input,
+      button {
+        transition: all 0.2s;
+      }
+
+      button:active {
+        transform: scale(0.98);
+      }
+    </style>
+  </head>
+  <body class="h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-7xl h-full max-h-screen flex flex-col">
+      <div class="text-center mb-4">
+        <h1
+          class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600"
+        >
+          Student Grade Manager
+        </h1>
+      </div>
+
+      <!-- Left sidebar: Input form and filters -->
+      <div class="grid grid-cols-12 gap-4 flex-1 min-h-0">
+        <div
+          class="col-span-4 flex flex-col gap-4 min-h-0 overflow-y-auto scroll-container"
+        >
+          <!-- Student entry form -->
+          <div class="glass-card rounded-xl p-4">
+            <h2
+              class="text-lg font-semibold text-blue-400 mb-3 flex items-center gap-2"
+            >
+              Add Student
+            </h2>
+
+            <form id="studentForm" class="space-y-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-blue-300 text-xs font-medium mb-1"
+                    >Student ID</label
+                  >
+                  <input
+                    type="text"
+                    placeholder="ID"
+                    id="studentId"
+                    class="w-full bg-slate-900/50 border border-blue-500/30 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20"
+                  />
+                </div>
+                <div>
+                  <label class="block text-blue-300 text-xs font-medium mb-1"
+                    >Name</label
+                  >
+                  <input
+                    placeholder="Name"
+                    type="text"
+                    id="studentName"
+                    class="w-full bg-slate-900/50 border border-blue-500/30 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20"
+                  />
+                </div>
+              </div>
+
+              <p
+                id="errorForID"
+                class="text-xs hidden text-red-500 font-semibold"
+              >
+                Enter ID to continue
+              </p>
+              <p
+                id="errorForName"
+                class="hidden text-xs text-red-500 font-semibold"
+              >
+                Enter name to continue
+              </p>
+
+              <!-- Dynamic subject-grade input pairs -->
+              <div>
+                <label class="block text-blue-300 text-xs font-medium mb-1"
+                  >Subject & Grade</label
+                >
+                <div id="gradeInputs" class="space-y-2 mb-2">
+                  <div class="flex gap-2">
+                    <input
+                      type="text"
+                      placeholder="Subject"
+                      class="subject-input flex-1 bg-slate-900/50 border border-blue-500/30 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20"
+                    />
+                    <input
+                      type="number"
+                      placeholder="Grade"
+                      min="0"
+                      max="100"
+                      class="grade-input w-20 bg-slate-900/50 border border-blue-500/30 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20"
+                    />
+                  </div>
+                </div>
+
+                <p
+                  id="errorForSubject"
+                  class="hidden text-xs text-red-500 font-semibold"
+                >
+                  Enter Subject to continue
+                </p>
+                <p
+                  id="errorForGrade"
+                  class="hidden text-xs text-red-500 font-semibold"
+                >
+                  Enter Grade to continue
+                </p>
+
+                <button
+                  type="button"
+                  id="addSubjectBtn"
+                  class="text-xs text-blue-400 hover:text-blue-300"
+                >
+                  + Add Another Subject
+                </button>
+              </div>
+
+              <button
+                type="submit"
+                id="submitBtn"
+                class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-2 text-sm rounded-lg shadow-lg"
+              >
+                Add Student
+              </button>
+            </form>
+          </div>
+
+          <!-- Filter and sort options -->
+          <div class="glass-card rounded-xl p-4">
+            <h3
+              class="text-lg font-semibold text-blue-400 mb-3 flex items-center gap-2"
+            >
+              Filter & Sort
+            </h3>
+
+            <div class="space-y-3">
+              <!-- Grade range filter -->
+              <div class="grid grid-cols-3 gap-2">
+                <input
+                  type="number"
+                  id="minGrade"
+                  placeholder="Min Grade"
+                  class="bg-slate-900/50 border border-blue-500/30 rounded-lg px-3 py-1.5 text-white text-sm focus:outline-none focus:border-blue-500"
+                />
+
+                <input
+                  type="number"
+                  id="maxGrade"
+                  placeholder="Max Grade"
+                  class="bg-slate-900/50 border border-blue-500/30 rounded-lg px-3 py-1.5 text-white text-sm focus:outline-none focus:border-blue-500"
+                />
+
+                <button
+                  class="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold font-medium py-1.5 rounded-lg text-xs"
+                  id="filterBtn"
+                >
+                  Filter
+                </button>
+              </div>
+              <p
+                id="errorForFilter"
+                class="text-xs hidden text-red-500 font-semibold"
+              >
+                Enter a criteria to filter
+              </p>
+
+              <!-- Sort options -->
+              <div class="grid grid-cols-3 gap-2">
+                <select
+                  id="sortBy"
+                  class="bg-slate-900/50 border border-blue-500/30 rounded-lg px-3 py-1.5 text-white text-sm focus:outline-none focus:border-blue-500"
+                >
+                  <option value="">Sort By</option>
+                  <option value="name">Name</option>
+                  <option value="grade">Grade</option>
+                  <option value="roll">Roll No</option>
+                </select>
+
+                <select
+                  id="sortOrder"
+                  class="bg-slate-900/50 border border-blue-500/30 rounded-lg px-3 py-1.5 text-white text-sm focus:outline-none focus:border-blue-500"
+                >
+                  <option value="asc">Ascending</option>
+                  <option value="desc">Descending</option>
+                </select>
+                <button
+                  class="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold font-medium py-1.5 rounded-lg text-xs"
+                  id="sortBtn"
+                >
+                  Sort
+                </button>
+              </div>
+              <p
+                id="errorForSort"
+                class="text-xs hidden text-red-500 font-semibold"
+              >
+                Select a criteria to sort
+              </p>
+
+              <div>
+                <button
+                  class="w-full bg-slate-900/50 hover:bg-slate-900/70 text-slate-300 font-medium py-1.5 rounded-lg text-sm border border-slate-500/30"
+                  id="resetBtn"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right panel: Statistics and student list -->
+        <div class="col-span-8 flex flex-col gap-4 min-h-0">
+          <!-- Statistics cards -->
+          <div class="glass-card rounded-xl p-4">
+            <h2
+              class="text-lg font-semibold text-blue-400 mb-3 flex items-center gap-2"
+            >
+              Class Statistics
+            </h2>
+
+            <div class="grid grid-cols-4 gap-3">
+              <div class="stat-card rounded-lg p-3">
+                <div class="text-blue-300/70 text-xs mb-0.5">
+                  Total Students
+                </div>
+                <div id="totalStudents" class="text-xl font-bold text-white">
+                  0
+                </div>
+              </div>
+
+              <div class="stat-card rounded-lg p-3">
+                <div class="text-purple-300/70 text-xs mb-0.5">
+                  Class Average
+                </div>
+                <div id="classAverage" class="text-xl font-bold text-white">
+                  0.0%
+                </div>
+              </div>
+
+              <div class="stat-card rounded-lg p-3">
+                <div class="text-green-300/70 text-xs mb-0.5">Highest Avg</div>
+                <div id="highestAvg" class="text-xl font-bold text-white">
+                  0.0%
+                </div>
+              </div>
+
+              <div class="stat-card rounded-lg p-3">
+                <div class="text-red-300/70 text-xs mb-0.5">Lowest Avg</div>
+                <div id="lowestAvg" class="text-xl font-bold text-white">
+                  0.0%
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Student records list -->
+          <div
+            class="glass-card rounded-xl p-4 flex-1 flex flex-col min-h-0 relative"
+          >
+            <div class="flex items-center justify-between mb-2">
+              <h2
+                class="text-lg font-semibold text-blue-400 flex items-center gap-2"
+              >
+                Student Records
+              </h2>
+
+              <!-- Search bar -->
+              <div class="relative">
+                <input
+                  id="searchInput"
+                  type="text"
+                  placeholder="Search..."
+                  class="bg-slate-900 text-blue-300 placeholder-blue-500/40 border border-blue-500/40 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500 w-56"
+                />
+                <span class="absolute right-2 top-2 text-blue-400 text-sm">
+                  <i class="bi bi-search"></i>
+                </span>
+              </div>
+            </div>
+
+            <div class="relative flex-1 min-h-0">
+              <!-- Student list container -->
+              <div
+                id="studentList"
+                class="h-full overflow-y-auto scroll-container space-y-2 pr-2"
+              ></div>
+
+              <!-- Empty state shown when no students exist -->
+              <div
+                id="emptyState"
+                class="absolute inset-0 flex flex-col items-center justify-center text-blue-300/50 hidden"
+              >
+                <i
+                  class="bi bi-mortarboard-fill text-4xl text-blue-400/40 mb-3"
+                ></i>
+                <p class="text-sm tracking-wide">No students added yet</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script src="script.js"></script>
+</html>
