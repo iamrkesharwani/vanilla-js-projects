@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Temperature Converter</title>
+  </head>
+  <body
+    class="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900"
+  >
+    <div class="w-full max-w-3xl">
+      <!-- Header -->
+      <div class="text-center mb-6">
+        <h1 class="text-3xl font-bold text-emerald-400 mb-1">
+          Temperature Converter
+        </h1>
+        <p class="text-slate-400 text-sm">
+          Convert between Celsius, Fahrenheit, and Kelvin
+        </p>
+      </div>
+
+      <!-- Main Converter Card -->
+      <div
+        class="bg-slate-900/80 backdrop-blur-lg rounded-2xl shadow-2xl border border-emerald-500/30 p-6"
+      >
+        <!-- Temperature value input -->
+        <div class="mb-4">
+          <label
+            class="block text-emerald-300 font-semibold mb-2 text-xs uppercase tracking-wide"
+            >Input Temperature</label
+          >
+          <input
+            type="number"
+            id="inputTemp"
+            placeholder="Enter temperature value"
+            class="w-full px-4 py-3 bg-slate-800/60 border border-emerald-400/40 rounded-lg text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
+          />
+        </div>
+
+        <!-- Unit selection with swap button -->
+        <div class="grid grid-cols-5 gap-4 items-end mb-4">
+          <!-- Source unit dropdown -->
+          <div class="col-span-2">
+            <label
+              class="block text-emerald-300 font-semibold mb-2 text-xs uppercase tracking-wide"
+              >From</label
+            >
+            <select
+              id="fromUnit"
+              class="w-full px-4 py-3 bg-slate-800/60 border border-emerald-400/40 rounded-lg text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all cursor-pointer"
+            >
+              <option value="celsius">Celsius (°C)</option>
+              <option value="fahrenheit">Fahrenheit (°F)</option>
+              <option value="kelvin">Kelvin (K)</option>
+            </select>
+          </div>
+
+          <!-- Swap from/to units button -->
+          <div class="flex items-center justify-center">
+            <button
+              id="swapBtn"
+              class="w-12 h-12 bg-slate-800/60 border border-emerald-400/40 rounded-lg text-emerald-400 hover:bg-emerald-600/30 hover:border-emerald-500 transition-all duration-300 flex items-center justify-center text-2xl"
+            >
+              ⇄
+            </button>
+          </div>
+
+          <!-- Target unit dropdown -->
+          <div class="col-span-2">
+            <label
+              class="block text-emerald-300 font-semibold mb-2 text-xs uppercase tracking-wide"
+              >To</label
+            >
+            <select
+              id="toUnit"
+              class="w-full px-4 py-3 bg-slate-800/60 border border-emerald-400/40 rounded-lg text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all cursor-pointer"
+            >
+              <option value="celsius">Celsius (°C)</option>
+              <option value="fahrenheit" selected>Fahrenheit (°F)</option>
+              <option value="kelvin">Kelvin (K)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Primary conversion action -->
+        <div class="mb-4">
+          <button
+            id="convertBtn"
+            class="w-full px-6 py-3 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-semibold rounded-lg hover:from-emerald-700 hover:to-emerald-800 hover:shadow-lg hover:shadow-emerald-500/40 transform hover:-translate-y-0.5 transition-all duration-300"
+          >
+            Convert
+          </button>
+        </div>
+
+        <!-- Conversion result display -->
+        <div
+          class="mb-4 p-5 bg-gradient-to-br from-emerald-900/40 to-teal-900/40 border border-emerald-500/50 rounded-lg"
+          id="result-container"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400 text-sm font-medium">Result:</span>
+            <span id="result" class="text-2xl font-bold text-emerald-300"
+              >---</span
+            >
+          </div>
+        </div>
+
+        <!-- Error message and reset button -->
+        <div class="flex items-center justify-between">
+          <!-- Validation error message -->
+          <div
+            id="validationMsg"
+            class="text-red-400 text-sm font-medium hidden"
+          >
+            Please enter a valid numeric value
+          </div>
+          <button
+            id="resetBtn"
+            class="ml-auto px-5 py-2 bg-slate-700/60 border border-slate-500/40 text-slate-300 font-semibold rounded-lg hover:bg-slate-600/60 hover:border-slate-400/60 transition-all duration-300 text-sm"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script src="script.js"></script>
+</html>
