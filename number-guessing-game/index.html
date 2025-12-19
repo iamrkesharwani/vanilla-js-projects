@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Number Guessing Game</title>
+  </head>
+  <body
+    class="bg-gradient-to-br from-gray-900 via-blue-900 to-black h-screen flex items-center justify-center p-4 overflow-hidden"
+  >
+    <div class="w-full max-w-2xl">
+      <!-- Game Header -->
+      <div class="text-center mb-4">
+        <h1 class="text-2xl font-bold text-blue-400 mb-2">
+          Number Guessing Game
+        </h1>
+        <!-- Display range based on difficulty -->
+        <p class="text-gray-300 text-sm">
+          Guess the secret number between 1 to
+          <span id="difficulty-last-num">50</span>
+        </p>
+      </div>
+
+      <!-- Game Container -->
+      <div class="bg-gray-800 rounded-xl shadow-2xl p-6 border border-blue-700">
+        <!-- Difficulty selection buttons -->
+        <div class="mb-4">
+          <label class="text-gray-300 font-semibold text-sm mb-2 block"
+            >Difficulty Level:
+            <span class="text-yellow-300 font-bold" id="difficulty-label"></span
+          ></label>
+          <div class="grid grid-cols-3 gap-2">
+            <button
+              class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-3 rounded-lg transition duration-200 border-2 border-green-500 text-sm"
+              id="easy-btn"
+            >
+              Easy (1-50)
+            </button>
+            <button
+              class="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-3 rounded-lg transition duration-200 border-2 border-yellow-500 text-sm"
+              id="medium-btn"
+            >
+              Medium (1-100)
+            </button>
+            <button
+              class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-3 rounded-lg transition duration-200 border-2 border-red-500 text-sm"
+              id="hard-btn"
+            >
+              Hard (1-500)
+            </button>
+          </div>
+        </div>
+
+        <!-- Guess input form -->
+        <form class="mb-4" id="guess-form">
+          <div class="flex gap-2">
+            <input
+              type="number"
+              id="guess-input"
+              placeholder="Enter your guess..."
+              class="flex-1 bg-gray-900 text-xl text-white px-4 py-4 rounded-lg border-2 border-blue-600 focus:outline-none focus:border-blue-400 placeholder-gray-500"
+              min="1"
+              max="100"
+            />
+            <button
+              type="submit"
+              class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2 rounded-lg transition duration-200 border-2 border-blue-500"
+            >
+              Guess
+            </button>
+          </div>
+        </form>
+
+        <!-- Success message (shown on correct guess) -->
+        <div
+          class="mb-4 hidden bg-gradient-to-r from-green-600 to-blue-600 rounded-lg p-4 text-center"
+          id="success-modal"
+        >
+          <p class="text-2xl font-bold text-white mb-1">🎉 Congratulations!</p>
+          <p class="text-white mb-1">You guessed the number!</p>
+          <p class="text-gray-200 text-sm">
+            It took you
+            <span class="font-bold" id="attempt-count">X</span> attempts
+          </p>
+        </div>
+
+        <!-- Feedback for each guess (higher/lower hint) -->
+        <div
+          class="bg-gray-900 rounded-lg p-4 mb-4 border border-blue-600 flex justify-between items-center"
+          id="feedback-section"
+        >
+          <p class="text-yellow-300 text-center" id="feedback-msg">
+            Make your first guess to start playing!
+          </p>
+        </div>
+
+        <!-- Track all guesses made in game -->
+        <div class="bg-gray-900 rounded-lg border border-blue-600 p-3 mb-4">
+          <h2 class="text-sm font-bold text-blue-400">
+            Guess History:
+            <span class="text-gray-400 text-lg" id="guess-history">-</span>
+          </h2>
+        </div>
+
+        <!-- Game statistics -->
+        <div class="grid grid-cols-3 gap-3 mb-4">
+          <!-- Current game attempts -->
+          <div class="bg-gray-900 rounded-lg p-3 border border-blue-600">
+            <p class="text-gray-400 text-xs mb-1">Attempts</p>
+            <p class="text-2xl font-bold text-blue-400" id="attempts">0</p>
+          </div>
+          <!-- Best personal record -->
+          <div class="bg-gray-900 rounded-lg p-3 border border-blue-600">
+            <p class="text-gray-400 text-xs mb-1">Best Score</p>
+            <p class="text-2xl font-bold text-green-400" id="best-score">-</p>
+          </div>
+          <!-- Total games won -->
+          <div class="bg-gray-900 rounded-lg p-3 border border-blue-600">
+            <p class="text-gray-400 text-xs mb-1">Games Won</p>
+            <p class="text-2xl font-bold text-purple-400" id="games-won">0</p>
+          </div>
+        </div>
+
+        <!-- Reset game button -->
+        <div class="flex gap-2 mb-4">
+          <button
+            class="flex-1 bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition duration-200 border border-gray-600 text-sm flex items-center justify-center gap-1"
+            id="new-game-btn"
+          >
+            <span class="text-base">⟲</span> New Game
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script src="script.js"></script>
+</html>
